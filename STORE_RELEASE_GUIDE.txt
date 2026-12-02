@@ -1,0 +1,205 @@
+LITTLE ENGLISH ACADEMY — RELEASE CANDIDATE SOURCE
+
+Included:
+- Responsive learning app for ages 3–5, 6–10 and 11–14
+- Listening, speaking, reading, writing, quiz and story activities
+- Expanded themed curriculum: 3 age bands, extra vocabulary/grammar/travel/science/environment lessons
+- 24 original offline SVG picture cards and 3 generated UI sound-effect WAV files
+- Vocabulary, animated CSS/emoji story scenes, browser speech synthesis and synthesized melodies
+- Local progress, stars, levels and parent progress panel
+- Free/Premium lesson gating
+- Native Expo WebView wrapper with RevenueCat purchase/restore bridge
+- Product identifiers:
+  * lea_monthly_199_99
+  * lea_annual_1899_99
+  * lea_lifetime_2999_99
+- RevenueCat entitlement: premium
+
+IMPORTANT — NOT YET STORE-READY:
+This is an improved source/release candidate, not a finished signed mobile binary. It has not been built, installed, sandbox-tested, security-reviewed, or submitted to either store. No purchase can succeed until the following external configuration is completed.
+
+Required release work:
+1. Host the contents of web/ at a public HTTPS URL and set native/app.json -> expo.extra.appUrl to that URL.
+2. Replace com.REPLACE.littleenglishacademy with a bundle ID/package name you own.
+3. Create the monthly and annual auto-renewing subscriptions and lifetime non-consumable product in App Store Connect and Google Play Console. Confirm each store's actual Turkish price tiers and tax display.
+4. Configure matching products in RevenueCat, create an offering containing all three packages, and attach the premium entitlement. Add the Apple and Google public SDK keys to native/app.json.
+5. Install dependencies, run Expo prebuild, build signed iOS/Android binaries with EAS, then test purchase, cancellation, restore, expiry, refund and entitlement states using store sandbox/test accounts.
+6. Implement and verify child-directed privacy requirements, a privacy policy, parental gate for outbound links/purchases, support contact, age rating, store screenshots and review notes. Obtain appropriate legal/privacy review before collecting any child data.
+7. Add production-quality original audio, video and illustration assets if desired. Current stories are lightweight animated CSS/emoji scenes; pronunciation uses browser speech synthesis and melodies are generated in-browser. The included WAV files are short interface sound effects, not spoken lessons or studio songs. There are no professional cartoon videos.
+8. Test accessibility, small-screen layouts, offline behavior, speech support differences, and all lesson flows on real iOS and Android devices.
+
+Privacy and scope:
+- Learning progress is stored locally in the browser/WebView. There is no login, backend, cloud sync or parent email account.
+- Do not collect children's names, precise location, voice recordings or other personal data in this build.
+- The parent panel is a simple local progress view and is not a verified adult-only parental gate.
+- Lifetime purchase means access to the defined Premium scope; do not market it as a guarantee of every future service or content addition forever.
+- The displayed prices are intended prices; final store prices must be confirmed in each storefront.
+- No artificial files have been added to inflate package size. The source ZIP size is not the installed app size. The web service worker now caches the learning interface, picture cards and sound effects for offline reuse after first load.
+
+
+EXPANDED CONTENT UPDATE:
+- Expanded age-band curriculum with additional preschool, primary and middle-school lesson units covering transport, seasons, garden, music, polite phrases, sports, jobs, time, directions, health, question words, technology, adjectives, future plans, modals, phrasal verbs, culture, reading strategies and irregular verbs.
+- Added a searchable lesson catalogue.
+- Added a flashcard review mode with local known-word tracking and star rewards.
+- Added 36 further original SVG illustrations (60 total illustration cards).
+- Added five original generated instrumental practice tunes (ABC, counting, colors, animal tune, goodbye) plus the three short UI sound effects.
+- Offline service worker cache expanded to include the interface and all 69 media assets.
+- JavaScript syntax checked with Node.js. This is a syntax check, not a full device QA or store certification.
+
+- Added a 10-question randomized vocabulary exam with local best-score tracking, star rewards and achievement badges.
+
+- Added a sentence-building workshop with 15 original Turkish-to-English sentence challenges, word-order validation, speech playback and local completion/star tracking.
+- Added a listening comprehension lab with 12 spoken English prompts and multiple-choice Turkish comprehension answers. Speech playback uses the device/browser English voice; it is not a studio voice recording.
+- Refreshed offline cache version for all bundled visual and audio assets.
+
+- Added a speaking practice studio with 12 model phrases, browser speech recognition where supported, local attempt/success counters and repeat practice. Its word-match percentage is a lightweight practice aid, not a validated pronunciation/accent score; microphone support varies by browser/device.
+
+
+GELİŞTİRME NOTU – v6
+- Veli ilerleme alanına son 7 gün etkinlik grafiği eklendi.
+- Ders tamamlama tarihleri cihazda yerel olarak kaydedilir (en fazla 500 kayıt).
+- A0/A1/A2 yıldız temelli motivasyon seviyeleri ve rozet özeti eklendi. Bunlar resmi CEFR sınav/sertifika sonucu değildir.
+- İlerlemeyi sıfırlama işlemi yerel ders geçmişini de temizler.
+- Service worker önbellek sürümü lea-final-v8 olarak güncellendi.
+
+
+GELİŞTİRME NOTU – v7
+- Hikâye kütüphanesine 3 özgün İngilizce hikâye eklendi.
+- Her hikâyede 3 çoktan seçmeli okuduğunu anlama sorusu bulunur.
+- Hikâye metni cihazın İngilizce metin-ses özelliğiyle dinlenebilir.
+- Bir hikâyede en az 2 doğru cevap verilirse bir defaya mahsus 3 yıldız kazanılır; tamamlanma cihazda saklanır.
+- Service worker önbellek sürümü lea-final-v9 olarak güncellendi.
+
+
+GELİŞTİRME NOTU – v8
+- Ana ekrana özgün, yüksek kaliteli 3D çizgi film sınıfı görseli eklendi (WebP olarak optimize edildi).
+- 33 temel kelime/ifade için İngilizce ses klipleri eklendi. Sesler stüdyo kaydı değil, çevrimdışı sentezlenmiş telaffuz örnekleridir.
+- Kelime/ifade birebir eşleştiğinde uygulama yerel ses klibini çalar; diğer metinlerde cihazın tarayıcı TTS özelliğine döner.
+- Yeni görsel ve 33 telaffuz dosyası çevrimdışı önbelleğe eklendi.
+- Service worker önbellek sürümü lea-final-v10 olarak güncellendi.
+- Bu sürümde gerçek video animasyonu veya stüdyo seslendirmesi eklenmemiştir.
+
+
+GELİŞTİRME NOTU – v9
+- The Lost Puppy hikâyesine özgün 3D çizgi film sahne görseli eklendi.
+- Telaffuz kütüphanesi 33 dosyadan 83 dosyaya çıkarıldı (+50 yeni İngilizce kelime/ifade sesi).
+- Yeni hikâye görseli ve sesler çevrimdışı önbelleğe eklendi.
+- Service worker önbellek sürümü lea-final-v11 olarak güncellendi.
+- Sesler sentezlenmiş İngilizce örneklerdir; profesyonel stüdyo kaydı değildir.
+
+
+GELİŞTİRME NOTU – v10
+- 3 farklı kelime setiyle oynanabilen 6 çiftli İngilizce-Türkçe eşleştirme oyunu eklendi.
+- İngilizce kart açıldığında mevcut yerel telaffuz klipleri kullanılır; eşleşme ve hamle sayısı anlık gösterilir.
+- Günlük ilk başarılı oyun için 5 yıldız verilir; en iyi hamle sayısı cihazda saklanır.
+- Mobil ekranlar için kart yerleşimi iyileştirildi.
+- Service worker önbellek sürümü lea-final-v12 olarak güncellendi.
+
+
+GELİŞTİRME NOTU – v11
+- 12 temel kelimeden oluşan harf sıralama/kelime kurma atölyesi eklendi.
+- Harfler dokunarak seçilir, yanlış seçim temizlenebilir, doğru cevapta kelimenin sesi çalınır.
+- Her kelime için ilk doğru tamamlamada 2 yıldız verilir; tamamlamalar cihazda saklanır.
+- Yaş grubuna göre tamamlanan ders sayısını gösteren dört duraklı öğrenme yolculuğu eklendi.
+- Ders grubu değiştiğinde öğrenme haritası ve kelime etkinliği yenilenir.
+- Service worker önbellek sürümü lea-final-v13 olarak güncellendi.
+
+
+GELİŞTİRME NOTU – v12
+- 10 kelimelik döngüden tarihe göre seçilen günlük kelime meydan okuması eklendi.
+- Günün doğru cevabı ilk kez verildiğinde 3 yıldız kazanılır; aynı gün tekrar ödül alınamaz.
+- Veli panelindeki son 7 gün özeti önceki 7 günle karşılaştırmalı hale getirildi.
+- Service worker önbellek sürümü lea-final-v14 olarak güncellendi.
+
+
+GELİŞTİRME NOTU – v13
+- Dört günlük hayat senaryosundan oluşan konuşma stüdyosu eklendi: okul, kafe, oyuncakçı ve yeni arkadaşla tanışma.
+- Her senaryoda 3 etkileşimli konuşma adımı, üç cevap seçeneği ve konuşma geri bildirimi bulunur.
+- Partner replikleri mevcut İngilizce metin-ses özelliğiyle dinlenebilir; seçilen cevap seslendirilebilir.
+- En az 2 doğru cevapla günlük senaryo ödülü bir defaya mahsus 4 yıldızdır.
+- Service worker önbellek sürümü lea-final-v15 olarak güncellendi.
+
+
+GELİŞTİRME NOTU – v14
+- Hikâye kütüphanesi 3 hikâyeden 8 özgün hikâyeye çıkarıldı; A0, A1 ve A2 seviyelerine uygun kısa metinler eklendi.
+- Beş yeni hikâyeye sentezlenmiş İngilizce anlatım MP3 dosyaları eklendi; diğer hikâyeler cihaz TTS özelliğini kullanır.
+- Yeni anlatımlar çevrimdışı önbelleğe eklendi.
+- Veli öğrenme özeti tamamlanan hikâye sayısını da gösterir.
+- Service worker önbellek sürümü lea-final-v16 olarak güncellendi.
+- Sesler profesyonel stüdyo kaydı değil, sentezlenmiş İngilizce anlatımlardır.
+
+
+GELİŞTİRME NOTU – v15
+- Konuşma stüdyosu 12 ifadeden 24 ifadeye çıkarıldı; günlük iletişim, yol tarifi, rica ve gelecek zaman örnekleri eklendi.
+- Yeni 12 ifade için ayrı sentezlenmiş İngilizce telaffuz WAV dosyaları eklendi ve konuşma kartlarına bağlandı.
+- Dinleme laboratuvarına 8 yeni cümle eklendi; toplam soru havuzu genişletildi.
+- Yeni telaffuz dosyaları çevrimdışı önbelleğe eklendi.
+- Service worker önbellek sürümü lea-final-v17 olarak güncellendi.
+
+
+GELİŞTİRME NOTU – v16
+- 12 soruluk Dil Bilgisi Atölyesi eklendi: to be, have got, Present Simple/Continuous, articles, çoğullar, edatlar, will, karşılaştırma, soru kelimeleri, Past Simple ve can.
+- Her soruda kısa Türkçe konu ipucu ve doğru cevap geri bildirimi bulunur.
+- Günün ilk tamamlanan dil bilgisi turunda doğru sayısına göre yıldız ödülü verilir.
+- Service worker önbellek sürümü lea-final-v18 olarak güncellendi.
+
+
+GELİŞTİRME NOTU – v17
+- Konuşma stüdyosuna cihaz üzerinde çalışan ses kaydı alanı eklendi.
+- Mikrofon izni, kaydı başlat/durdur, kaydı dinle ve sil kontrolleri eklendi.
+- Kayıtlar sunucuya gönderilmez ve kalıcı depolamaya yazılmaz; sayfa/oturum kapandığında kaybolur.
+- Özellik MediaRecorder ve getUserMedia desteği olan güvenli tarayıcı ortamı gerektirir; destek cihaz/tarayıcıya göre değişebilir.
+- Service worker önbellek sürümü lea-final-v19 olarak güncellendi.
+
+
+GELİŞTİRME NOTU – v18
+- 20 kelimelik kişisel tekrar destesi eklendi; kelimeler 'Biliyorum' veya 'Tekrar çalış' ile listeden çıkarılır/sona alınır.
+- Haftalık görevler eklendi: 3 ders, 5 kelime, 1 hikâye ve 3 kelime tekrarı. Her görev haftada bir kez 5 yıldız ödüllendirir.
+- Haftalık görevler pazartesi başlangıçlı yerel tarih anahtarıyla yenilenir; görev ilerlemesi cihazda tutulur.
+- Service worker önbellek sürümü lea-final-v20 olarak güncellendi.
+
+
+GELİŞTİRME NOTU – v19
+- Okul öncesi, ilkokul ve ortaokul gruplarına ayrı 6 soruluk seviye keşif sınavı eklendi.
+- Sınav sonunda doğru sayısı ve çalışma önerisi gösterilir; son sonuç cihazda yerel olarak saklanır.
+- Bu araç resmî CEFR/sertifika sınavı değildir; başlangıç önerisi amacıyla hazırlanmıştır.
+- Service worker önbellek sürümü lea-final-v21 olarak güncellendi.
+
+
+v22 UPDATE — PARENT STUDY SCHEDULE
+- Parent can save weekdays, local start time and session duration on this device.
+- Browser notification permission is requested explicitly.
+- This is a local prototype; reminders require the browser/app to remain active enough to run timers.
+- Remote parent notifications while app is closed and syncing separate parent/child devices require authenticated accounts, backend scheduling and push credentials; not included yet.
+- Three original 45-second instrumental study loops are included and cached for offline use.
+
+
+v23 — DAILY ENGLISH PHRASE PATH
+- Added 30 practical English phrases across greetings, daily life and school.
+- Browser speech synthesis reads phrases in English; voice availability depends on the device/browser.
+- Learner can mark phrases learned; progress persists locally in the browser.
+- Includes a five-question randomized review quiz.
+- Cache version bumped to lea-final-v23.
+
+
+v24 — ENGLISH BEDTIME STORY ROOM
+- Added four original short bedtime stories in beginner-friendly English, with Turkish meanings.
+- Added English narration using the device/browser speech synthesis, adjustable reading speed, pause/stop controls and a 5/10/15/20-minute sleep timer.
+- Added original bedtime illustration (WebP) and precache entry.
+- Note: speech voice availability and background playback depend on the device/browser; the sleep timer is active while the app page remains running.
+
+
+v25 — BEDTIME STORY EXPANSION
+- Expanded the English bedtime library from four to eight original stories, each with Turkish translation.
+- Added four original vector story illustrations for the new tales and included them in the offline cache.
+- Existing English narration continues to use device/browser speech synthesis; voice quality and availability depend on the device.
+- Cache version bumped to lea-final-v25.
+
+
+v26 — STORY STUDIO AND NIGHT AMBIENCE
+- Expanded bedtime stories from eight to ten, with Turkish translations.
+- Added two original SVG story scenes.
+- Added word-by-word narration highlighting where browser speech synthesis provides boundary events; support varies by device/voice.
+- Added local completed-story count in the bedtime reader.
+- Added two original 25-second ambient audio tracks for bedtime.
+- Cache version bumped to lea-final-v26.

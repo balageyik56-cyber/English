@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#654bd6"><meta name="description" content="Little English Academy - çocuklar için İngilizce öğrenme dünyası">
+<link rel="manifest" href="manifest.webmanifest"><title>Little English Academy</title>
+<style>
+:root{--p:#654bd6;--v:#9471e8;--pink:#ff75a9;--yellow:#ffdb70;--mint:#62d7bd;--blue:#68bdf4;--ink:#26314d;--muted:#738097;--bg:#f7f5ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#faf7ff,#effaff);font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+button,input,select{font:inherit}button{border:0;border-radius:14px;padding:11px 15px;font-weight:800;cursor:pointer;transition:.15s}button:hover{transform:translateY(-1px);filter:brightness(1.04)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffc54d;outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:linear-gradient(105deg,#5f4bd2,#9868e6,#ff78ad);color:white;padding:12px max(14px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 5px 20px #4d3bb52b}
+.brand{display:flex;align-items:center;gap:10px}.logo{font-size:28px;background:#ffffff30;border-radius:13px;padding:7px}.brand h1{font-size:clamp(18px,3vw,25px);margin:0}.brand p{font-size:11px;margin:2px 0 0;opacity:.9}.head-actions{display:flex;gap:8px}.head-actions button{background:#ffffff25;color:white;border:1px solid #ffffff60;padding:9px 12px}
+main{max-width:1180px;margin:18px auto;padding:0 15px 42px}.hero{position:relative;overflow:hidden;border-radius:24px;background:#dff2ff;box-shadow:0 10px 30px #4f40a315}.hero img{display:block;width:100%;max-height:390px;object-fit:cover;object-position:center}.hero-copy{position:absolute;left:16px;bottom:15px;background:#fffef0ed;border:1px solid white;border-radius:17px;padding:12px 16px;max-width:min(480px,88%);box-shadow:0 5px 18px #24304b24}.hero-copy h2{margin:0 0 4px;font-size:clamp(18px,3vw,25px)}.hero-copy p{margin:0;color:#68738a;font-size:13px;line-height:1.45}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.toolbar select{border:1px solid #e5e1f2;background:white;border-radius:13px;padding:11px 13px;flex:1;min-width:160px;color:var(--ink)}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:white;border:1px solid #f0edf8;border-radius:13px;padding:9px 12px;font-size:13px;box-shadow:0 4px 15px #5141a30b}.stat b{font-size:15px}
+.headline{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:23px 2px 11px}.headline h2{font-size:21px;margin:0}.hint{font-size:12px;color:var(--muted)}
+.skillgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.skill{background:white;border-radius:18px;padding:14px;border:1px solid #f0edf8;box-shadow:0 5px 17px #5141a30c}.skill .ico{font-size:26px}.skill b{display:block;margin:5px 0}.skill small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lesson{background:white;border:1px solid #f0edf8;border-radius:19px;padding:14px;box-shadow:0 7px 20px #5141a30c;display:flex;flex-direction:column;min-height:198px}.pic{font-size:38px;text-align:center;background:var(--tint,#fff2c8);border-radius:15px;padding:11px}.lesson h3{font-size:16px;margin:10px 0 4px}.lesson p{font-size:12px;line-height:1.4;color:var(--muted);flex:1;margin:2px 0 12px}.primary{background:var(--p);color:white}.secondary{background:#e4f8f2;color:#137964}.soft{background:#f0eef9;color:var(--ink)}.gold{background:#fff2cb;color:#896100}.pink{background:#ffedf4;color:#b63d75}.full{width:100%}
+.meter{height:8px;background:#efedf7;border-radius:30px;overflow:hidden;margin-top:9px}.meter i{height:100%;display:block;background:linear-gradient(90deg,var(--mint),var(--p));width:0}
+.panel{background:white;border:1px solid #f0edf8;border-radius:21px;padding:16px;margin-top:16px;box-shadow:0 7px 23px #5141a30c}.paneltop{display:flex;align-items:center;justify-content:space-between;gap:10px}.panel h2,.panel h3{margin:0}.activity{margin-top:12px;background:#f8f7ff;border-radius:17px;padding:16px;text-align:center;min-height:180px}.big{font-size:65px;line-height:1.2}.word{font-size:28px;font-weight:900;margin:6px}.translation{color:var(--muted);font-size:14px}.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:13px}.feedback{font-weight:800;min-height:23px;margin:11px 0 0}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.tabs button{background:#f0eef9;padding:9px 11px}.tabs button.active{background:var(--p);color:white}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:540px;margin:14px auto}.options button{background:white;border:2px solid #e8e4f4}.answer{width:min(100%,350px);border:2px solid #e3dff1;border-radius:13px;background:white;padding:12px}
+.story{position:relative;overflow:hidden;min-height:190px;border-radius:16px;background:linear-gradient(#8fd7ff 0 58%,#8ddf91 58%);display:flex;align-items:center;justify-content:center;gap:18px;font-size:60px}.char{animation:bob 1.7s ease-in-out infinite alternate}.char:nth-child(2){animation-delay:.4s}@keyframes bob{to{transform:translateY(-10px)}}.storytext{max-width:670px;margin:12px auto;line-height:1.7}
+.featuregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.searchbar{width:100%;border:1px solid #e5e1f2;border-radius:14px;background:white;padding:12px 14px;margin:8px 0}.flashcard{background:linear-gradient(135deg,#fff4d6,#f0eaff);border-radius:20px;padding:22px;text-align:center;min-height:190px}.flashcard .big{font-size:70px}.wordgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wordchip{background:#f8f7ff;border:1px solid #e8e4f4;border-radius:12px;padding:10px;text-align:center;font-size:13px}.wordchip b{display:block;font-size:15px}.progressline{height:10px;background:#eeeaf8;border-radius:20px;overflow:hidden}.progressline i{display:block;height:100%;background:linear-gradient(90deg,#62d7bd,#654bd6)}.feature{background:#faf9ff;border-radius:15px;padding:13px}.feature b{display:block;margin:5px 0}.feature p{font-size:12px;color:var(--muted);margin:0 0 9px}
+footer{text-align:center;color:#8991a4;font-size:12px;padding:20px}
+@media(max-width:760px){.skillgrid{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.featuregrid{grid-template-columns:1fr}.hero-copy{left:9px;bottom:9px;padding:9px 11px}.hero-copy p{font-size:11px}}
+@media(max-width:470px){.grid{grid-template-columns:1fr}.lesson{min-height:0}.hero img{max-height:230px}.hero-copy{position:static;max-width:none;border-radius:0}.story{min-height:150px;font-size:48px}}
+.weekbars{display:flex;align-items:end;gap:8px;height:76px;margin:12px 0 4px}.weekday{flex:1;text-align:center;font-size:11px;color:#6b6680}.weekbar{height:55px;background:#eee9ff;border-radius:8px;display:flex;align-items:end;overflow:hidden}.weekbar i{display:block;width:100%;background:linear-gradient(180deg,#9d83f5,#7055d9);border-radius:8px 8px 0 0}.weekday small{display:block;margin-top:4px}
+.match-card{min-height:92px;white-space:normal;word-break:break-word}
+@media(max-width:480px){#matchBoard{gap:7px}#matchBoard button{font-size:12px;padding:7px;min-height:82px}}
+.word-slots,.letter-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}.letter-slot,.letter-tile{min-width:38px;min-height:42px;border-radius:11px;font-weight:800;font-size:18px;padding:8px 11px}.letter-slot{background:#f1edff;border:2px dashed #a998e8;color:#5945a4}.letter-tile{background:#fff;border:1px solid #d8d3eb;color:#29233f;box-shadow:0 3px 0 #d9d3e8}.letter-tile:disabled{opacity:.3}
+.role-dialogue{display:flex;flex-direction:column;gap:8px;margin:12px 0}.dialogue-bubble{padding:12px 14px;border-radius:15px;max-width:88%}.dialogue-bubble p{margin:5px 0}.dialogue-bubble.other{background:#eef4ff;align-self:flex-start}.dialogue-bubble.child{background:#f2eaff;align-self:flex-end}
+</style>
+<style>.bedtime-word{border-radius:5px;padding:1px 2px;transition:background .12s ease}.bedtime-word[style*="255, 213, 94"]{color:#30263a;font-weight:700}</style></head>
+<body>
+<header><div class="brand"><div class="logo">🎓</div><div><h1>Little English Academy</h1><p id="tagline">Oyna, keşfet, İngilizce öğren!</p></div></div><div class="head-actions"><button id="language">🇬🇧 English</button><button id="mute">🔊</button></div></header>
+<main>
+<section class="hero"><img src="assets/academy-classroom.webp" alt="Renkli Little English Academy öğrenme dünyası"><div class="hero-copy"><h2 id="welcome">Merhaba küçük yıldız! ⭐</h2><p>Renkli dersler, kelime oyunları, hikâyeler ve şarkılarla İngilizce öğren!</p></div></section>
+<div class="toolbar"><select id="age"><option value="pre">🧸 Okul öncesi · 3–5 yaş</option><option value="pri" selected>🎒 İlkokul · 6–10 yaş</option><option value="mid">🚀 Ortaokul · 11–14 yaş</option></select><select id="support"><option value="tr">Türkçe destekli</option><option value="en">English immersion</option></select></div>
+<div class="stats"><div class="stat">⭐ <b id="stars">0</b> yıldız</div><div class="stat">🏅 <b id="done">0</b> ders tamamlandı</div><div class="stat">🎯 Günlük hedef <b id="goal">0/2</b></div><div class="stat">📚 Seviye <b id="level">1</b></div><div class="stat">💎 <b id="premiumState">Ücretsiz</b></div><div class="stat">🔥 Günlük seri <b id="streak">1</b></div></div>
+<div class="headline"><h2>Dört temel beceri</h2><span class="hint">Learn by doing ✨</span></div>
+<div class="skillgrid"><div class="skill">👂<b>Listening</b><small>Dinle ve anla</small></div><div class="skill">🗣️<b>Speaking</b><small>Konuş ve tekrar et</small></div><div class="skill">📖<b>Reading</b><small>Oku ve keşfet</small></div><div class="skill">✍️<b>Writing</b><small>Yaz ve öğren</small></div></div>
+<div class="headline"><h2>Öğrenme dünyaları</h2><span class="hint">Yaşına uygun ders seç</span></div><input id="lessonSearch" class="searchbar" placeholder="🔎 Ders ara: animals, colors, travel..."><div class="grid" id="lessons"></div>
+<section class="panel" id="lessonPanel" hidden><div class="paneltop"><h2 id="lessonName">Ders</h2><button class="soft" id="close">✕ Kapat</button></div><div class="tabs" id="tabs"></div><div class="activity" id="activity"></div><div class="actions"><button class="gold" id="finish">🏆 Dersi tamamla · 5 yıldız</button></div></section>
+<section class="panel"><div class="paneltop"><h2>🎯 Günün mini görevi</h2><span class="hint">Her gün yeni bir hedef</span></div><div class="activity"><div class="big">🌟</div><h3 id="dailyTitle">Five new words</h3><p id="dailyText">Bugün beş İngilizce kelimeyi dinle ve tekrar et.</p><button class="primary" onclick="dailyChallenge()">Görevi tamamla</button><div class="feedback" id="dailyFeedback"></div></div></section>\n<section class="panel" id="speakingLab"><div class="paneltop"><h2>🗣️ Konuşma stüdyosu</h2><span class="hint">Dinle, tekrar et, kendini dene</span></div><div class="activity"><div class="big" id="speakEmoji">👋</div><h3 id="speakPrompt">Hello! How are you?</h3><p class="hint" id="speakTranslation">Merhaba! Nasılsın?</p><div class="actions"><button class="soft" id="speakExample">🔊 Örneği dinle</button><button class="primary" id="speakRecord">🎙️ Şimdi söyle</button><button class="gold" id="speakNext">Sonraki ifade</button></div><div class="feedback" id="speakFeedback">Mikrofon ve konuşma tanıma desteği tarayıcıya bağlıdır.</div><div class="hint" id="speakProgress">İfade 1 / 12</div></div><div class="feature" style="margin-top:14px"><h3>🎧 Kendi sesini kaydet</h3><p class="hint">Örneği dinle, kendi İngilizceni kaydet ve tekrar dinle. Kayıt bu oturumda cihazında kalır; sunucuya gönderilmez.</p><div class="actions"><button class="primary" id="voiceRecordBtn" onclick="startVoiceRecording()">● Kaydı başlat</button><button class="soft" id="voiceStopBtn" onclick="stopVoiceRecording()" disabled>■ Kaydı durdur</button><button class="soft" id="voicePlayBtn" onclick="playVoiceRecording()" disabled>▶ Kaydımı dinle</button><button class="soft" id="voiceDeleteBtn" onclick="deleteVoiceRecording()" disabled>Sil</button></div><p class="hint" id="voiceRecordStatus" aria-live="polite">Mikrofon izni gerektiğinde tarayıcı soracaktır. HTTPS veya yerel uygulama ortamı gerekir.</p></div><div class="stats"><div class="stat">🗣️ Deneme sayısı: <b id="speakAttempts">0</b></div><div class="stat">⭐ Başarılı tekrar: <b id="speakWins">0</b></div></div></section><section class="panel" id="listeningLab"><div class="paneltop"><h2>🎧 Dinleme laboratuvarı</h2><span class="hint">Dinle ve doğru anlamı seç</span></div><div class="activity"><div class="big">👂</div><h3 id="listenTitle">İngilizce cümleyi dinle</h3><p class="hint">Önce sesi dinle, sonra Türkçe anlamını seç.</p><div class="actions"><button class="primary" id="listenPlay">🔊 Cümleyi dinle</button><button class="soft" id="listenRepeat">Tekrar dinle</button></div><div class="options" id="listenOptions"></div><div class="feedback" id="listenFeedback"></div><div class="hint" id="listenProgress">1 / 12</div></div><div class="stats"><div class="stat">🎯 Doğru dinleme: <b id="listenScore">0</b></div></div></section><section class="panel" id="sentenceLab"><div class="paneltop"><h2>🧩 Cümle kurma atölyesi</h2><span class="hint">Kelimeleri doğru sıraya diz</span></div><p class="hint">İngilizce cümleyi oluşturmak için kelimelere sırayla dokun.</p><div class="activity"><div class="big" id="sentenceEmoji">🧑‍🎓</div><h3 id="sentencePrompt">“Ben elma severim.”</h3><div class="wordgrid" id="sentenceChoices"></div><div class="actions"><button class="soft" id="sentenceClear">Temizle</button><button class="primary" id="sentenceCheck">Kontrol et</button><button class="secondary" id="sentenceSpeak">🔊 Örneği dinle</button><button class="gold" id="sentenceNext">Sonraki cümle</button></div><div class="feedback" id="sentenceFeedback"></div></div><div class="stats"><div class="stat">Tamamlanan cümle: <b id="sentenceDone">0</b></div></div></section><section class="panel" id="grammarGym"><div class="paneltop"><h2>🧩 Dil bilgisi atölyesi</h2><span class="hint">Kısa konu anlatımı ve mini test</span></div><div class="feature"><div class="big" id="grammarEmoji">📘</div><h3 id="grammarTitle">Choose the correct sentence</h3><p class="hint" id="grammarHint">Doğru İngilizce cümleyi seç.</p><div id="grammarOptions" class="featuregrid"></div><p id="grammarFeedback" class="hint" aria-live="polite"></p><div class="stats"><div class="stat">Soru: <b id="grammarProgress">1/12</b></div><div class="stat">Doğru: <b id="grammarScore">0</b></div></div><div class="actions"><button class="primary" onclick="nextGrammarQuestion()" id="grammarNext" disabled>Sonraki soru →</button><button class="soft" onclick="restartGrammar()">Baştan başla</button></div></div></section><section class="panel" id="examPanel"><div class="paneltop"><h2>📝 Mini seviye sınavı</h2><span class="hint">10 soruluk kelime testi</span></div><p class="hint">Yaş grubuna uygun kelimelerden rastgele sorular gelir. Sonunda puanını ve yıldızını görürsün.</p><div class="actions"><button class="primary" id="examStart">Sınava başla</button></div><div id="examArea" hidden class="activity"><div class="hint" id="examProgress">Soru 1 / 10</div><div class="big" id="examEmoji">🎯</div><h2 id="examQuestion">Bu kelimenin anlamı nedir?</h2><div class="options" id="examOptions"></div><div class="feedback" id="examFeedback"></div></div><div class="stats"><div class="stat">🏆 En iyi puan: <b id="bestScore">0/10</b></div><div class="stat">🎖️ Rozet: <b id="badgeCount">0</b></div></div></section>
+<section class="panel" id="dailyWordChallenge"><div class="paneltop"><h2>⚡ Günlük kelime meydan okuması</h2><span class="hint">Her gün yeni mini hedef</span></div><div class="feature"><div class="big" id="dailyWordEmoji">🍓</div><h3 id="dailyWordPrompt">Bu kelimenin İngilizcesi hangisi?</h3><div id="dailyWordChoices" class="featuregrid"></div><p class="hint" id="dailyWordFeedback" aria-live="polite">Doğru cevabı seç ve yıldız kazan!</p></div></section><section class="panel" id="wordTrainer"><div class="paneltop"><h2>🃏 Akıllı kelime kartları</h2><span class="hint">Hatırla, çevir, tekrar et</span></div><div class="flashcard"><div class="big" id="flashEmoji">🍎</div><div class="word" id="flashWord">Apple</div><div class="translation" id="flashTranslation">Türkçesini görmek için dokun</div></div><div class="actions"><button class="primary" id="flashReveal">Anlamı göster</button><button class="secondary" id="flashSpeak">🔊 Dinle</button><button class="soft" id="flashNext">Sonraki kart</button><button class="gold" id="flashKnow">Biliyorum ⭐</button></div><p class="hint" id="flashCount" style="text-align:center">Kelime kartı 1</p></section>
+<section class="panel"><div class="paneltop"><h2>🎬 Mini çizgi film sahnesi</h2><span class="hint">Hareketli karakterler</span></div><div class="activity"><div class="story"><span class="char" id="char1">🦊</span><span>🦋</span><span class="char" id="char2">🐻</span></div><h3 id="sceneTitle">The Friendly Forest</h3><p id="sceneLine">“Hello! What is your name?”</p><div class="actions"><button class="primary" id="scenePlay">▶ Sahneyi oynat</button><button class="secondary" id="sceneAudio">🔊 Diyaloğu dinle</button><button class="soft" id="sceneNext">Sonraki sahne</button></div></div></section>
+<section class="panel"><div class="paneltop"><h2>🖼️ Resimli kelime kartları</h2><span class="hint">Gör, oku ve seslendir</span></div><div class="grid" id="pictureCards"></div></section>
+<section class="panel"><div class="paneltop"><h2>🎵 Şarkılar ve ses oyunları</h2><span class="hint">Tarayıcıda üretilen melodiler</span></div><div class="featuregrid"><div class="feature">👏<b>Ses efektleri</b><p>Doğru cevap ve kutlama sesleri.</p><button class="soft full" onclick="playFx('celebrate')">🎉 Kutlama sesi</button></div><div class="feature">🔢<b>Number Beat</b><p>1’den 10’a sayma ritmi.</p><button class="gold full" onclick="song('numbers')">▶ Çal</button></div><div class="feature">🌈<b>Color Song</b><p>Renkleri ritimle tekrar et.</p><button class="gold full" onclick="song('colors')">▶ Çal</button></div><div class="feature">🎼<b>ABC Melody</b><p>Alfabe için özgün enstrümantal melodi.</p><button class="gold full" onclick="playFx('abc_melody')">▶ Çal</button></div><div class="feature">🔢<b>Counting Song</b><p>Sayılarla ritim çalışması.</p><button class="gold full" onclick="playFx('counting_song')">▶ Çal</button></div><div class="feature">🌈<b>Color Melody</b><p>Renk temalı melodi.</p><button class="gold full" onclick="playFx('color_song')">▶ Çal</button></div><div class="feature">🐾<b>Animal Tune</b><p>Hayvanlar için eğlenceli melodi.</p><button class="gold full" onclick="playFx('animal_song')">▶ Çal</button></div><div class="feature">👋<b>Goodbye Song</b><p>Ders sonunda dinle.</p><button class="gold full" onclick="playFx('goodbye_song')">▶ Çal</button></div><div class="feature">🐾<b>Animal Friends</b><p>Hayvan isimlerini dinle.</p><button class="gold full" onclick="speak('Cat. Dog. Lion. Elephant. Rabbit. Dolphin.')">▶ Dinle</button></div></div></section>
+<section class="panel" id="matchingGame"><div class="paneltop"><h2>🧠 Kelime eşleştirme oyunu</h2><span class="hint">İngilizce kelimeyi Türkçesiyle eşleştir</span></div><p class="hint">Kartları sırayla aç. İngilizce ve Türkçe anlamı eşleşen çiftleri bul!</p><div class="stats"><div class="stat">Eşleşen çift: <b id="matchPairs">0/6</b></div><div class="stat">Hamle: <b id="matchMoves">0</b></div><div class="stat">En iyi: <b id="matchBest">—</b></div></div><div id="matchBoard" class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px"></div><p id="matchFeedback" class="hint" aria-live="polite">Başlamak için kartlara dokun.</p><div class="actions"><button class="primary" onclick="startMatchGame()">🔄 Yeni oyun</button></div></section><section class="panel" id="wordBuilder"><div class="paneltop"><h2>🔤 Kelime kurma atölyesi</h2><span class="hint">Harfleri doğru sıraya getir</span></div><div class="feature"><div class="big" id="builderEmoji">🍎</div><h3 id="builderPrompt">Resmin İngilizcesini oluştur</h3><div id="builderSlots" class="word-slots"></div><div id="builderLetters" class="letter-bank"></div><p id="builderFeedback" class="hint" aria-live="polite">Harfleri seçerek kelimeyi tamamla.</p><div class="actions"><button class="primary" onclick="checkBuiltWord()">Kontrol et</button><button class="soft" onclick="resetBuiltWord()">Temizle</button><button class="soft" onclick="nextBuiltWord()">Sonraki kelime →</button></div></div></section>
+<section class="panel"><div class="paneltop"><h2>🎵 Çalışma müzikleri</h2><span class="hint">Özgün enstrümantal parçalar</span></div><p class="hint">Ders sırasında sakin arka plan müziği açılabilir.</p><div class="featuregrid"><div class="feature"><b>🌿 Focus Garden</b><audio controls preload="none" src="assets/audio/study-music/focus-garden.wav" style="width:100%"></audio></div><div class="feature"><b>☀️ Bright Morning</b><audio controls preload="none" src="assets/audio/study-music/bright-morning.wav" style="width:100%"></audio></div><div class="feature"><b>🌙 Quiet Stars</b><audio controls preload="none" src="assets/audio/study-music/quiet-stars.wav" style="width:100%"></audio></div></div></section>
+<section class="panel" id="weeklyMissions"><div class="paneltop"><h2>🏆 Haftalık görevler</h2><span class="hint">Küçük adımlarla büyük ilerleme</span></div><div class="stats"><div class="stat">Tamamlanan görev: <b id="missionDone">0/4</b></div><div class="stat">Haftalık ödül: <b id="missionReward">0 ⭐</b></div></div><div id="missionList" class="featuregrid"></div><p class="hint" id="missionNote"></p></section>
+<section class="panel" id="levelAssessment"><div class="paneltop"><h2>🧭 Seviye keşif sınavı</h2><span class="hint">Yaş grubuna göre mini değerlendirme</span></div><p class="hint">6 kısa soru ile hangi konulardan başlamanın uygun olduğunu keşfet. Bu sınav öğretici bir öneridir, resmî dil seviyesi belgesi değildir.</p><div id="assessmentArea"><button class="primary" onclick="startAssessment()">Seviye sınavına başla →</button></div></section>\n<section class="panel" id="wordReview"><div class="paneltop"><h2>🔁 Kelime tekrar kartları</h2><span class="hint">Öğrendiklerini hatırla</span></div><div class="feature"><div class="big" id="reviewEmoji">📚</div><h3 id="reviewWord">Apple</h3><p id="reviewMeaning" class="hint" hidden>Elma</p><div class="actions"><button class="soft" onclick="revealReview()">Anlamını göster</button><button class="primary" onclick="markReview('known')">Biliyorum</button><button class="soft" onclick="markReview('again')">Tekrar çalış</button></div><p class="hint" id="reviewProgress"></p></div></section><section class="panel" id="learningPath"><div class="paneltop"><h2>🗺️ Öğrenme yolculuğum</h2><span class="hint">Adım adım ilerle</span></div><div id="pathOverview" class="featuregrid"></div><p class="hint" id="pathMessage">Dersleri tamamladıkça yeni durakların kilidi açılır.</p></section><section class="panel" id="conversationStudio"><div class="paneltop"><h2>🎭 Günlük İngilizce konuşma</h2><span class="hint">Rol yap, cevap ver, konuşmayı tamamla</span></div><div class="feature"><div class="big" id="roleEmoji">🏫</div><h3 id="roleTitle">At the School</h3><p class="hint" id="roleSituation">Okulda arkadaşınla tanış.</p><div id="roleDialogue" class="role-dialogue"></div><div id="roleChoices" class="featuregrid"></div><p id="roleFeedback" class="hint" aria-live="polite">Doğru cevabı seçerek konuşmayı sürdür.</p><div class="actions"><button class="soft" onclick="restartRoleplay()">↻ Baştan başla</button><button class="primary" onclick="nextRoleplay()">Sonraki konuşma →</button></div></div></section>
+<section class="panel" id="bedtimeStoryRoom">
+ <div class="paneltop"><h2>🌙 İngilizce Masal Saati</h2><span class="hint">Uyku öncesi sakin hikâyeler</span></div>
+ <img src="./assets/bedtime-fox-story.webp" alt="Yıldızlı odasında masal okuyan sevimli tilki" style="display:block;width:100%;max-height:260px;object-fit:cover;border-radius:18px;margin:10px 0 14px">
+ <p class="hint">Yatmadan önce bir masal seç. İngilizce dinle, istersen Türkçe anlamını aç. Yavaş okuma ve uyku zamanlayıcısı da yanında.</p>
+ <div class="featuregrid" id="bedtimeStoryChoices"></div>
+ <div id="bedtimeReader" class="feature" hidden style="margin-top:14px">
+  <div class="paneltop"><div><h3 id="bedtimeTitle">A Little Story</h3><span class="hint" id="bedtimeLevel"></span></div><button class="soft" id="bedtimeClose">Kapat</button></div>
+  <div class="actions"><button class="primary" id="bedtimePlay">▶ Masalı dinle</button><button class="soft" id="bedtimePause">Duraklat</button><button class="soft" id="bedtimeStop">Durdur</button></div>
+  <label for="bedtimeSpeed" class="hint">Okuma hızı</label><select id="bedtimeSpeed" class="soft"><option value="0.72">Çok yavaş</option><option value="0.84" selected>Sakin</option><option value="0.98">Normal</option></select>
+  <label for="bedtimeTimer" class="hint">Uyku zamanlayıcısı</label><select id="bedtimeTimer" class="soft"><option value="0">Zamanlayıcı kapalı</option><option value="5">5 dakika</option><option value="10">10 dakika</option><option value="15">15 dakika</option><option value="20">20 dakika</option></select>
+  <div class="actions"><button class="soft" id="bedtimeTimerStart">🌙 Zamanlayıcıyı başlat</button><span class="hint" id="bedtimeStatus" aria-live="polite">İyi dinlemeler!</span></div>
+  <div id="bedtimeEnglish" style="font-size:1.08rem;line-height:2;margin-top:12px"></div>
+  <p class="hint" id="bedtimeWordHint">Masal okunurken kelimeler takip edilecek.</p>
+  <div class="feature" id="bedtimeProgressCard"><b>🌟 Masal yıldızları</b><p class="hint" id="bedtimeProgressText">Dinlediğin masallar burada sayılacak.</p></div>
+  <div class="feature"><b>🎧 Gece ambiyansı</b><audio controls preload="none" src="./assets/audio/bedtime-ambience/starlight-rain.wav" style="width:100%"></audio><audio controls preload="none" src="./assets/audio/bedtime-ambience/soft-night.wav" style="width:100%"></audio><p class="hint">Özgün, sakin arka plan sesleri.</p></div>
+  <button class="soft" id="bedtimeTranslationToggle" style="margin-top:10px">Türkçe anlamını göster</button>
+  <div id="bedtimeTurkish" hidden style="line-height:1.8;margin-top:10px;padding:12px;border-radius:12px;background:rgba(120,140,180,.12)"></div>
+ </div>
+</section>
+<section class="panel" id="storyLibrary"><div class="paneltop"><h2>📖 Hikâye kütüphanesi</h2><span class="hint">Oku, dinle ve anladığını keşfet</span></div><p class="hint">Kısa İngilizce hikâyeler ve her hikâyenin sonunda üç anlama sorusu.</p><div class="featuregrid" id="storyChoices"></div><div id="storyReader" class="feature" hidden style="margin-top:14px"><div class="paneltop"><h3 id="storyTitle">Story</h3><button class="soft" onclick="closeStory()">Kapat</button></div><p class="hint" id="storyLevel"></p><div id="storyText" style="font-size:1.08rem;line-height:1.9"></div><div class="actions"><button class="primary" onclick="readStory()">🔊 Hikâyeyi dinle</button></div><div class="divider"></div><h3 id="storyQuestion">Anlama sorusu</h3><div id="storyAnswers" class="featuregrid"></div><p id="storyFeedback" class="hint" aria-live="polite"></p><div class="actions"><button class="soft" id="nextStoryQuestion" onclick="nextStoryQuestion()" hidden>Sonraki soru →</button></div></div></section><section class="panel"><div class="paneltop"><h2>💎 Premium paketler</h2><span class="hint">Temel dersler ücretsiz</span></div><div class="featuregrid"><div class="feature"><b>🌱 Ücretsiz · 0 TL</b><p>Başlangıç dersleri, temel kelimeler ve sınırlı etkinlikler.</p><span class="hint">Hemen kullan</span></div><div class="feature"><b>⭐ Aylık · 199,99 TL</b><p>Tüm Premium derslere ve etkinliklere abonelik erişimi.</p><button class="primary full" onclick="buy('lea_monthly_199_99')">Aylık Premium</button></div><div class="feature"><b>🏅 Yıllık · 1.899,99 TL</b><p>Yıllık erişim. Aylık pakete göre yaklaşık %20,8 avantaj.</p><button class="primary full" onclick="buy('lea_annual_1899_99')">Yıllık Premium</button></div><div class="feature"><b>👑 Ömür boyu · 2.999,99 TL</b><p>Tek seferlik ödeme, tanımlı Premium kapsamına süresiz erişim.</p><button class="gold full" onclick="buy('lea_lifetime_2999_99')">Ömür boyu Premium</button></div></div><p id="purchaseStatus" class="hint" aria-live="polite">Satın alma yalnızca mağazadan yüklenen iOS/Android uygulamasında kullanılabilir. Web önizlemesinde ödeme alınmaz.</p><div class="actions"><button class="soft" onclick="restorePurchases()">Satın alımları geri yükle</button></div></section>
+<section class="panel"><div class="paneltop"><h2>👨‍👩‍👧 Veli ilerleme alanı</h2><button class="soft" id="parentToggle">Göster / Gizle</button></div><div id="parent" hidden><p class="hint">İlerleme bu cihazda saklanır. Bu sürümde çevrim içi hesap ve bulut senkronizasyonu bulunmaz.</p><div class="stats"><div class="stat">Tamamlanan ders: <b id="pDone">0</b></div><div class="stat">Yıldız: <b id="pStars">0</b></div><div class="stat">Öğrenilen kelime: <b id="pWords">0</b></div><div class="stat">Seviye: <b id="pLevel">A0</b></div></div>
+
+<div class="feature" style="margin-top:14px">
+<h3>⏰ Akıllı ders takvimi</h3>
+<p class="hint">Ders günlerini ve saatini veli belirler. Bu cihazdaki tarayıcı bildirimi, uygulama açıkken veya tarayıcı arka planda çalışırken hatırlatma yapabilir.</p>
+<div class="featuregrid" style="margin-top:10px">
+<label>Başlangıç saati<br><input id="studyTime" type="time" value="20:00" class="searchbar"></label>
+<label>Ders süresi<br><select id="studyDuration" class="searchbar"><option value="30">30 dakika</option><option value="45">45 dakika</option><option value="60" selected>60 dakika</option><option value="90">90 dakika</option></select></label></div>
+<p><b>Çalışma günleri</b></p><div class="actions" id="studyDays">
+<label><input type="checkbox" value="1" checked> Pzt</label><label><input type="checkbox" value="2" checked> Sal</label><label><input type="checkbox" value="3" checked> Çar</label><label><input type="checkbox" value="4" checked> Per</label><label><input type="checkbox" value="5" checked> Cum</label><label><input type="checkbox" value="6"> Cmt</label><label><input type="checkbox" value="0"> Paz</label></div>
+<div class="actions"><button class="primary" id="saveStudyPlan">Programı kaydet</button><button class="soft" id="enableStudyNotifications">🔔 Bildirim izni ver</button></div>
+<p id="studyPlanStatus" class="hint" aria-live="polite">Henüz program kaydedilmedi.</p>
+<div class="feature"><b>Veli bildirimi örneği</b><p>📚 İngilizce ders zamanı! Çocuğunuzun günlük çalışma saati başladı. Haydi, bugün de birlikte öğrenelim!</p></div></div>
+
+<div class="featuregrid" style="margin-top:14px"><div class="feature"><b>📅 Son 7 gün</b><div id="weeklyProgress" class="weekbars"></div><p class="hint" id="weeklySummary">Henüz etkinlik yok.</p></div><div class="feature"><b>🎯 Öğrenme özeti</b><p id="parentSummary">İlk ders tamamlandığında burada özet göreceksin.</p><p class="hint" id="parentBadges">Rozetler burada görünecek.</p></div></div>
+<div class="actions"><button class="pink" id="reset">İlerlemeyi sıfırla</button></div></div></section>
+</main><footer>Little English Academy · Sevgiyle öğren, cesaretle konuş 💜</footer>
+<script>
+const DATA={
+pre:[
+['colors','🌈','Colors – Renkler','Renkleri gör, dinle ve söyle.',[['🔴','Red','Kırmızı'],['🔵','Blue','Mavi'],['🟡','Yellow','Sarı'],['🟢','Green','Yeşil'],['🟣','Purple','Mor']]],
+['animals','🐾','Animal Friends','Hayvan dostlarımızla tanış.',[['🐱','Cat','Kedi'],['🐶','Dog','Köpek'],['🐰','Rabbit','Tavşan'],['🦁','Lion','Aslan'],['🐸','Frog','Kurbağa']]],
+['numbers','🎵','Numbers 1–10','Sayıları ritimle öğren.',[['1️⃣','One','Bir'],['2️⃣','Two','İki'],['3️⃣','Three','Üç'],['4️⃣','Four','Dört'],['5️⃣','Five','Beş'],['6️⃣','Six','Altı'],['7️⃣','Seven','Yedi'],['8️⃣','Eight','Sekiz'],['9️⃣','Nine','Dokuz'],['🔟','Ten','On']]],
+['shapes','🔺','Shapes & Toys','Şekilleri keşfet.',[['⚪','Circle','Daire'],['🟥','Square','Kare'],['🔺','Triangle','Üçgen'],['⭐','Star','Yıldız']]]
+],
+pri:[
+['hello','👋','Hello, Friends!','Selamlaşma ve tanışma.',[['👋','Hello!','Merhaba!'],['😊','How are you?','Nasılsın?'],['😄','I am fine.','İyiyim.'],['🤝','Nice to meet you.','Tanıştığıma memnun oldum.'],['👋','Goodbye!','Hoşça kal!']]],
+['animals','🦊','Amazing Animals','Hayvanları dinle ve eşleştir.',[['🐘','Elephant','Fil'],['🦒','Giraffe','Zürafa'],['🐼','Panda','Panda'],['🐬','Dolphin','Yunus'],['🦓','Zebra','Zebra']]],
+['numbers','🎶','Count with Me!','Sayıları ritimle tekrar et.',[['1️⃣','One','Bir'],['2️⃣','Two','İki'],['3️⃣','Three','Üç'],['4️⃣','Four','Dört'],['5️⃣','Five','Beş'],['6️⃣','Six','Altı'],['7️⃣','Seven','Yedi'],['8️⃣','Eight','Sekiz'],['9️⃣','Nine','Dokuz'],['🔟','Ten','On']]],
+['food','🍎','Yummy Food','Yiyecek ve içecek kelimeleri.',[['🍎','Apple','Elma'],['🍌','Banana','Muz'],['🍞','Bread','Ekmek'],['🥛','Milk','Süt'],['🧀','Cheese','Peynir']]],
+['family','👨‍👩‍👧','My Family','Aile bireylerini tanı.',[['👩','Mother','Anne'],['👨','Father','Baba'],['👧','Sister','Kız kardeş'],['👦','Brother','Erkek kardeş'],['👵','Grandmother','Büyükanne']]],
+['daily','⏰','Daily Life','Günlük yaşam rutinleri.',[['🌅','Wake up','Uyanmak'],['🪥','Brush my teeth','Dişlerimi fırçalamak'],['🍳','Have breakfast','Kahvaltı yapmak'],['🎒','Go to school','Okula gitmek']]],
+['story','📚','The Little Fox','Hikâye oku ve anlama sorusu.',null]
+],
+mid:[
+['routines','⏰','Daily Routines','Günlük rutinlerini cümlelerle anlat.',[['🌅','I wake up at seven.','Saat yedide uyanırım.'],['🪥','I brush my teeth.','Dişlerimi fırçalarım.'],['🍳','I have breakfast.','Kahvaltı yaparım.'],['🎒','I go to school by bus.','Okula otobüsle giderim.']]],
+['nature','🌍','Wildlife & Nature','Doğa ve hayvanlar hakkında konuş.',[['🐢','Turtle','Kaplumbağa'],['🦅','Eagle','Kartal'],['🐋','Whale','Balina'],['🐆','Cheetah','Çita'],['🌳','Environment','Çevre']]],
+['numbers','🎧','Number Beat','Sayıları ritimle tekrar et.',[['🔟','Ten','On'],['2️⃣0️⃣','Twenty','Yirmi'],['3️⃣0️⃣','Thirty','Otuz'],['4️⃣0️⃣','Forty','Kırk'],['5️⃣0️⃣','Fifty','Elli']]],
+['school','🏫','At School','Okul eşyaları ve sınıf dili.',[['📚','Book','Kitap'],['✏️','Pencil','Kalem'],['🧑‍🏫','Teacher','Öğretmen'],['🪑','Chair','Sandalye']]],
+['weather','🌦️','Weather Report','Hava durumunu tarif et.',[['☀️','Sunny','Güneşli'],['🌧️','Rainy','Yağmurlu'],['❄️','Snowy','Karlı'],['💨','Windy','Rüzgârlı']]],
+['story','🧭','A Day to Remember','Hikâye oku ve anlama sorularını çöz.',null]
+]};
+
+// Expanded offline curriculum: themed vocabulary, useful phrases and simple grammar.
+DATA.pre.push(
+ ['body','🧍','My Body','Vücudumuzun bölümlerini öğren.',[['👀','Eyes','Gözler'],['👂','Ears','Kulaklar'],['👃','Nose','Burun'],['👄','Mouth','Ağız'],['✋','Hands','Eller'],['🦶','Feet','Ayaklar']]],
+ ['weather','🌦️','Weather Friends','Hava durumunu keşfet.',[['☀️','Sunny','Güneşli'],['🌧️','Rainy','Yağmurlu'],['☁️','Cloudy','Bulutlu'],['❄️','Snowy','Karlı'],['🌈','Rainbow','Gökkuşağı']]],
+ ['toys','🧸','My Toys','Oyuncakların İngilizcelerini öğren.',[['🧸','Teddy bear','Oyuncak ayı'],['⚽','Ball','Top'],['🚗','Car','Araba'],['🪁','Kite','Uçurtma'],['🪀','Yo-yo','Yo-yo']]],
+ ['home','🏠','At Home','Evimizin odaları ve eşyaları.',[['🛏️','Bedroom','Yatak odası'],['🛋️','Living room','Oturma odası'],['🍽️','Kitchen','Mutfak'],['🚿','Bathroom','Banyo'],['🪟','Window','Pencere']]],
+ ['feelings','😊','Happy Feelings','Duyguları tanı ve söyle.',[['😊','Happy','Mutlu'],['😢','Sad','Üzgün'],['😴','Sleepy','Uykulu'],['😮','Surprised','Şaşkın'],['😡','Angry','Kızgın']]]
+);
+DATA.pri.push(
+ ['clothes','👕','Getting Dressed','Giysiler ve günlük ifadeler.',[['👕','T-shirt','Tişört'],['👖','Trousers','Pantolon'],['👟','Shoes','Ayakkabı'],['🧦','Socks','Çorap'],['🧥','Jacket','Ceket'],['👗','Dress','Elbise']]],
+ ['places','🗺️','Around Town','Şehirdeki yerleri keşfet.',[['🏫','School','Okul'],['🏥','Hospital','Hastane'],['📚','Library','Kütüphane'],['🏦','Bank','Banka'],['🌳','Park','Park'],['🛒','Supermarket','Market']]],
+ ['prepositions','📦','Where Is It?','In, on ve under ile yer tarif et.',[['📦','The ball is in the box.','Top kutunun içinde.'],['⬆️','The book is on the table.','Kitap masanın üstünde.'],['⬇️','The cat is under the chair.','Kedi sandalyenin altında.'],['➡️','The school is next to the park.','Okul parkın yanında.']]],
+ ['verbs','🏃','Action Words','Günlük eylem fiilleri.',[['🏃','Run','Koşmak'],['🦘','Jump','Zıplamak'],['📖','Read','Okumak'],['✍️','Write','Yazmak'],['🎨','Draw','Çizmek'],['🎵','Sing','Şarkı söylemek']]],
+ ['food2','🥗','Healthy Choices','Sağlıklı yiyecekleri öğren.',[['🥕','Carrot','Havuç'],['🍓','Strawberry','Çilek'],['🥦','Broccoli','Brokoli'],['🍊','Orange','Portakal'],['💧','Water','Su']]],
+ ['grammar','🧩','I Am / You Are','Am, is ve are ile basit cümle kur.',[['🙂','I am happy.','Ben mutluyum.'],['👦','You are kind.','Sen naziksin.'],['🐱','It is a cat.','O bir kedi.'],['👧','She is my sister.','O benim kız kardeşim.'],['👨','He is my father.','O benim babam.']]]
+);
+DATA.mid.push(
+ ['present','📝','Present Simple','Geniş zamanda olumlu cümle kur.',[['📚','I study English every day.','Her gün İngilizce çalışırım.'],['⚽','He plays football on Sundays.','Pazar günleri futbol oynar.'],['🎧','She listens to music.','Müzik dinler.'],['🍳','We have breakfast at eight.','Saat sekizde kahvaltı yaparız.']]],
+ ['past','🕰️','Past Simple','Düzenli ve sık kullanılan geçmiş zaman fiilleri.',[['🚶','I walked to school yesterday.','Dün okula yürüdüm.'],['🎬','We watched a film.','Bir film izledik.'],['🍕','They ate pizza.','Pizza yediler.'],['📞','She called her friend.','Arkadaşını aradı.']]],
+ ['travel','✈️','Travel English','Seyahat ederken kullanacağın ifadeler.',[['🛂','Where is the airport?','Havalimanı nerede?'],['🎫','I have a ticket.','Bir biletim var.'],['🧳','Where is my luggage?','Bagajım nerede?'],['🏨','I have a reservation.','Rezervasyonum var.']]],
+ ['science','🔬','Science Words','Bilim ve teknoloji kelimeleri.',[['🌱','Growth','Büyüme'],['🧲','Magnet','Mıknatıs'],['⚡','Energy','Enerji'],['🪐','Planet','Gezegen'],['🔭','Telescope','Teleskop']]],
+ ['environment','♻️','Protect Our Planet','Çevreyi koruma ifadeleri.',[['♻️','Recycle paper.','Kâğıdı geri dönüştür.'],['🚰','Save water.','Su tasarrufu yap.'],['🌳','Plant a tree.','Bir ağaç dik.'],['🚲','Ride a bike.','Bisiklete bin.']]],
+ ['comparatives','📏','Comparatives','Karşılaştırma cümleleri.',[['🐘','An elephant is bigger than a cat.','Fil kediden daha büyüktür.'],['🐇','A rabbit is faster than a turtle.','Tavşan kaplumbağadan daha hızlıdır.'],['🏔️','Mountains are higher than hills.','Dağlar tepelerden daha yüksektir.']]]
+);
+
+
+// Additional structured lessons for a broader, age-appropriate curriculum.
+DATA.pre.push(
+ ['transport','🚂','Getting Around','Taşıtları tanı ve seslendir.',[['🚗','Car','Araba'],['🚌','Bus','Otobüs'],['🚂','Train','Tren'],['✈️','Airplane','Uçak'],['🚲','Bicycle','Bisiklet'],['🚢','Ship','Gemi']]],
+ ['garden','🌼','In the Garden','Bahçedeki canlıları keşfet.',[['🌻','Sunflower','Ayçiçeği'],['🐝','Bee','Arı'],['🐞','Ladybug','Uğur böceği'],['🪴','Plant','Bitki'],['🌱','Seed','Tohum']]],
+ ['seasons','🍂','Four Seasons','Mevsimleri öğren.',[['🌸','Spring','İlkbahar'],['☀️','Summer','Yaz'],['🍁','Autumn','Sonbahar'],['❄️','Winter','Kış']]],
+ ['music','🎸','Music Time','Müzik aletleriyle tanış.',[['🥁','Drum','Davul'],['🎸','Guitar','Gitar'],['🎹','Piano','Piyano'],['🎺','Trumpet','Trompet'],['🎻','Violin','Keman']]],
+ ['shapes2','🔷','More Shapes','Yeni şekilleri tanı.',[['💎','Diamond','Elmas'],['❤️','Heart','Kalp'],['⬭','Oval','Oval'],['🌙','Crescent','Hilal'],['🧊','Cube','Küp']]],
+ ['polite','🤗','Kind Words','Nazik ifadeleri öğren.',[['🙏','Please','Lütfen'],['💛','Thank you','Teşekkür ederim'],['😊','You are welcome','Rica ederim'],['🙋','Excuse me','Affedersiniz'],['💐','Sorry','Üzgünüm']]]
+);
+DATA.pri.push(
+ ['sports','🏀','Sports Day','Spor dalları ve hareketler.',[['⚽','Football','Futbol'],['🏀','Basketball','Basketbol'],['🎾','Tennis','Tenis'],['🏊','Swimming','Yüzme'],['🏐','Volleyball','Voleybol'],['🚴','Cycling','Bisiklet sürme']]],
+ ['jobs','👩‍🚒','People at Work','Meslekleri öğren.',[['👩‍⚕️','Doctor','Doktor'],['👨‍🏫','Teacher','Öğretmen'],['👨‍🚒','Firefighter','İtfaiyeci'],['👮','Police officer','Polis'],['👩‍🍳','Chef','Aşçı'],['👨‍🔧','Mechanic','Tamirci']]],
+ ['time','🕒','Telling the Time','Saatleri ve zaman ifadelerini öğren.',[['🌅','Morning','Sabah'],['☀️','Afternoon','Öğleden sonra'],['🌆','Evening','Akşam'],['🌙','Night','Gece'],['⏰','O’clock','Saat tam']]],
+ ['directions','🧭','Giving Directions','Yol tarifi için temel ifadeler.',[['⬅️','Turn left','Sola dön'],['➡️','Turn right','Sağa dön'],['⬆️','Go straight','Düz git'],['🛑','Stop','Dur'],['📍','Next to','Yanında'],['↔️','Opposite','Karşısında']]],
+ ['health','🩺','Healthy Habits','Sağlıklı alışkanlıklar.',[['🧼','Wash your hands','Ellerini yıka'],['💧','Drink water','Su iç'],['😴','Get enough sleep','Yeterince uyu'],['🏃','Exercise','Egzersiz yap'],['🥗','Eat vegetables','Sebze ye']]],
+ ['questions','❓','Question Words','Soru kelimelerini öğren.',[['❓','What','Ne'],['👤','Who','Kim'],['📍','Where','Nerede'],['🕒','When','Ne zaman'],['🤔','Why','Neden'],['🛠️','How','Nasıl']]],
+ ['technology','💻','Digital World','Teknoloji kelimeleri.',[['💻','Computer','Bilgisayar'],['⌨️','Keyboard','Klavye'],['🖱️','Mouse','Fare'],['📱','Smartphone','Akıllı telefon'],['🌐','Website','İnternet sitesi']]],
+ ['adjectives','🎨','Describing Things','Sıfatlarla nesneleri tarif et.',[['📏','Long','Uzun'],['📐','Short','Kısa'],['🪶','Light','Hafif'],['🪨','Heavy','Ağır'],['🧊','Cold','Soğuk'],['🔥','Hot','Sıcak']]]
+);
+DATA.mid.push(
+ ['future','🔮','Future Plans','Will ve going to ile gelecek planları.',[['🗓️','I am going to study tonight.','Bu akşam ders çalışacağım.'],['✈️','We will visit London.','Londra’yı ziyaret edeceğiz.'],['🌦️','It will rain tomorrow.','Yarın yağmur yağacak.'],['🎯','She is going to learn French.','Fransızca öğrenecek.']]],
+ ['modals','🦸','Can & Must','Yetenek ve zorunluluk bildiren ifadeler.',[['🏊','I can swim.','Yüzebilirim.'],['🚫','You must not run here.','Burada koşmamalısın.'],['📚','You should read every day.','Her gün okumalısın.'],['🤝','Can you help me?','Bana yardım edebilir misin?']]],
+ ['phrasal','🧩','Useful Phrases','Günlük hayatta kullanılan ifadeler.',[['👀','Look after','İlgilenmek'],['🚪','Come in','İçeri gelmek'],['⏰','Wake up','Uyanmak'],['🧹','Clean up','Toparlamak'],['📞','Call back','Geri aramak']]],
+ ['culture','🌎','Around the World','Ülkeler ve kültürler.',[['🇬🇧','United Kingdom','Birleşik Krallık'],['🇺🇸','United States','Amerika Birleşik Devletleri'],['🇯🇵','Japan','Japonya'],['🇧🇷','Brazil','Brezilya'],['🇮🇹','Italy','İtalya']]],
+ ['opinions','💬','Giving Opinions','Fikir belirtme ve gerekçe sunma.',[['👍','I think…','Bence…'],['❤️','I prefer…','… tercih ederim'],['🧠','In my opinion…','Benim görüşüme göre…'],['🔎','Because…','Çünkü…'],['⚖️','However…','Ancak…']]],
+ ['reading','📚','Reading Skills','Kısa metinlerde ana fikri bul.',[['📰','Main idea','Ana fikir'],['🔍','Detail','Detay'],['🧩','Context','Bağlam'],['📝','Summary','Özet'],['💡','Meaning','Anlam']]],
+ ['irregular','📖','Irregular Verbs','Sık kullanılan düzensiz fiiller.',[['🚶','Go – went – gone','Gitmek'],['🍽️','Eat – ate – eaten','Yemek'],['✍️','Write – wrote – written','Yazmak'],['👀','See – saw – seen','Görmek'],['🗣️','Speak – spoke – spoken','Konuşmak']]]
+);
+
+let done=JSON.parse(localStorage.getItem('lea_done_final')||'[]'),stars=+(localStorage.getItem('lea_stars_final')||0),current=null,idx=0,skill='listen',muted=false,scene=0,english=false;
+
+const $=id=>document.getElementById(id),items=()=>DATA[$('age').value];
+let isPremium=localStorage.getItem('lea_premium_demo')==='true';
+function nativeSend(type,productId){if(window.ReactNativeWebView){window.ReactNativeWebView.postMessage(JSON.stringify({type,productId}));return true}return false}
+function buy(productId){if(!nativeSend('PURCHASE',productId))$('purchaseStatus').textContent='Satın alma için uygulamayı App Store veya Google Play üzerinden yüklemelisin. Web önizlemesi ödeme alamaz.'}
+function restorePurchases(){if(!nativeSend('RESTORE'))$('purchaseStatus').textContent='Geri yükleme yalnızca mağaza uygulamasında kullanılabilir.'}
+function handleNativeMessage(event){let m=event.data;try{if(typeof m==='string')m=JSON.parse(m)}catch{return}
+ if(m.type==='PURCHASE_RESULT'){if(m.success&&m.premium){isPremium=true;localStorage.setItem('lea_premium_demo','true');$('purchaseStatus').textContent='Premium etkinleştirildi. İyi öğrenmeler!';render()}else $('purchaseStatus').textContent=m.message||'Satın alma tamamlanamadı.'}
+ if(m.type==='RESTORE_RESULT'){$('purchaseStatus').textContent=m.premium?'Premium satın alımın geri yüklendi.':'Bu mağaza hesabında geri yüklenecek Premium satın alımı bulunamadı.';if(m.premium){isPremium=true;localStorage.setItem('lea_premium_demo','true');render()}}
+}
+window.addEventListener('message',handleNativeMessage);
+document.addEventListener('message',handleNativeMessage);
+
+const PRONUNCIATION_AUDIO={"hello":"assets/audio/pronunciation/hello.wav","goodbye":"assets/audio/pronunciation/goodbye.wav","thank-you":"assets/audio/pronunciation/thank-you.wav","please":"assets/audio/pronunciation/please.wav","apple":"assets/audio/pronunciation/apple.wav","banana":"assets/audio/pronunciation/banana.wav","cat":"assets/audio/pronunciation/cat.wav","dog":"assets/audio/pronunciation/dog.wav","bird":"assets/audio/pronunciation/bird.wav","rabbit":"assets/audio/pronunciation/rabbit.wav","lion":"assets/audio/pronunciation/lion.wav","red":"assets/audio/pronunciation/red.wav","blue":"assets/audio/pronunciation/blue.wav","green":"assets/audio/pronunciation/green.wav","yellow":"assets/audio/pronunciation/yellow.wav","one":"assets/audio/pronunciation/one.wav","two":"assets/audio/pronunciation/two.wav","three":"assets/audio/pronunciation/three.wav","four":"assets/audio/pronunciation/four.wav","five":"assets/audio/pronunciation/five.wav","book":"assets/audio/pronunciation/book.wav","school":"assets/audio/pronunciation/school.wav","teacher":"assets/audio/pronunciation/teacher.wav","family":"assets/audio/pronunciation/family.wav","water":"assets/audio/pronunciation/water.wav","sun":"assets/audio/pronunciation/sun.wav","moon":"assets/audio/pronunciation/moon.wav","happy":"assets/audio/pronunciation/happy.wav","friend":"assets/audio/pronunciation/friend.wav","beautiful":"assets/audio/pronunciation/beautiful.wav","computer":"assets/audio/pronunciation/computer.wav","football":"assets/audio/pronunciation/football.wav","thank-you-very-much":"assets/audio/pronunciation/thank-you-very-much.wav","orange":"assets/audio/pronunciation/orange.wav","grape":"assets/audio/pronunciation/grape.wav","strawberry":"assets/audio/pronunciation/strawberry.wav","watermelon":"assets/audio/pronunciation/watermelon.wav","carrot":"assets/audio/pronunciation/carrot.wav","potato":"assets/audio/pronunciation/potato.wav","tomato":"assets/audio/pronunciation/tomato.wav","bread":"assets/audio/pronunciation/bread.wav","milk":"assets/audio/pronunciation/milk.wav","cheese":"assets/audio/pronunciation/cheese.wav","mother":"assets/audio/pronunciation/mother.wav","father":"assets/audio/pronunciation/father.wav","sister":"assets/audio/pronunciation/sister.wav","brother":"assets/audio/pronunciation/brother.wav","grandmother":"assets/audio/pronunciation/grandmother.wav","grandfather":"assets/audio/pronunciation/grandfather.wav","house":"assets/audio/pronunciation/house.wav","bedroom":"assets/audio/pronunciation/bedroom.wav","kitchen":"assets/audio/pronunciation/kitchen.wav","garden":"assets/audio/pronunciation/garden.wav","chair":"assets/audio/pronunciation/chair.wav","table":"assets/audio/pronunciation/table.wav","window":"assets/audio/pronunciation/window.wav","door":"assets/audio/pronunciation/door.wav","pencil":"assets/audio/pronunciation/pencil.wav","eraser":"assets/audio/pronunciation/eraser.wav","notebook":"assets/audio/pronunciation/notebook.wav","bag":"assets/audio/pronunciation/bag.wav","school-bus":"assets/audio/pronunciation/school-bus.wav","bicycle":"assets/audio/pronunciation/bicycle.wav","run":"assets/audio/pronunciation/run.wav","jump":"assets/audio/pronunciation/jump.wav","read":"assets/audio/pronunciation/read.wav","write":"assets/audio/pronunciation/write.wav","listen":"assets/audio/pronunciation/listen.wav","speak":"assets/audio/pronunciation/speak.wav","play":"assets/audio/pronunciation/play.wav","eat":"assets/audio/pronunciation/eat.wav","drink":"assets/audio/pronunciation/drink.wav","sleep":"assets/audio/pronunciation/sleep.wav","morning":"assets/audio/pronunciation/morning.wav","good-night":"assets/audio/pronunciation/good-night.wav","how-are-you":"assets/audio/pronunciation/how-are-you.wav","i-am-happy":"assets/audio/pronunciation/i-am-happy.wav","what-is-your-name":"assets/audio/pronunciation/what-is-your-name.wav","my-name-is":"assets/audio/pronunciation/my-name-is.wav","see-you":"assets/audio/pronunciation/see-you.wav","excuse-me":"assets/audio/pronunciation/excuse-me.wav","sorry":"assets/audio/pronunciation/sorry.wav","you-are-welcome":"assets/audio/pronunciation/you-are-welcome.wav","where-is-the-bathroom":"assets/audio/pronunciation/where-is-the-bathroom.wav","i-would-like-a-sandwich":"assets/audio/pronunciation/i-would-like-a-sandwich.wav","can-you-help-me":"assets/audio/pronunciation/can-you-help-me.wav","what-time-is-it":"assets/audio/pronunciation/what-time-is-it.wav","my-favorite-color-is-blue":"assets/audio/pronunciation/my-favorite-color-is-blue.wav","i-go-to-school-by-bus":"assets/audio/pronunciation/i-go-to-school-by-bus.wav","she-is-reading-a-book":"assets/audio/pronunciation/she-is-reading-a-book.wav","we-are-playing-in-the-garden":"assets/audio/pronunciation/we-are-playing-in-the-garden.wav","turn-right-at-the-corner":"assets/audio/pronunciation/turn-right-at-the-corner.wav","i-will-call-you-tomorrow":"assets/audio/pronunciation/i-will-call-you-tomorrow.wav","could-you-repeat-that":"assets/audio/pronunciation/could-you-repeat-that.wav","have-a-wonderful-day":"assets/audio/pronunciation/have-a-wonderful-day.wav"};
+function speak(t){if(muted)return;const key=String(t).trim().toLowerCase().replace(/[^a-z ]/g,'').replace(/\\s+/g,'-');const src=PRONUNCIATION_AUDIO[key];if(src){const a=new Audio(src);a.play().catch(()=>browserSpeak(t));return}browserSpeak(t)}
+function browserSpeak(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.86;speechSynthesis.speak(u)}
+
+
+
+
+
+
+
+let voiceRecorder=null,voiceStream=null,voiceChunks=[],voiceRecordingUrl=null;
+async function startVoiceRecording(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){
+  $('voiceRecordStatus').textContent='Bu tarayıcı ses kaydını desteklemiyor. Güncel Safari veya Chrome ve güvenli bağlantı kullan.';
+  return;
+ }
+ try{
+  if(voiceRecordingUrl){URL.revokeObjectURL(voiceRecordingUrl);voiceRecordingUrl=null}
+  voiceStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  voiceChunks=[];
+  voiceRecorder=new MediaRecorder(voiceStream);
+  voiceRecorder.ondataavailable=e=>{if(e.data&&e.data.size)voiceChunks.push(e.data)};
+  voiceRecorder.onstop=()=>{
+   const blob=new Blob(voiceChunks,{type:voiceRecorder.mimeType||'audio/webm'});
+   voiceRecordingUrl=URL.createObjectURL(blob);
+   $('voicePlayBtn').disabled=false;$('voiceDeleteBtn').disabled=false;
+   $('voiceRecordStatus').textContent='Kayıt hazır. Dinleyebilir veya silebilirsin; sayfa kapanınca kayıt kaybolur.';
+   if(voiceStream)voiceStream.getTracks().forEach(t=>t.stop());
+   voiceStream=null;
+  };
+  voiceRecorder.start();
+  $('voiceRecordBtn').disabled=true;$('voiceStopBtn').disabled=false;
+  $('voicePlayBtn').disabled=true;$('voiceDeleteBtn').disabled=true;
+  $('voiceRecordStatus').textContent='Kayıt yapılıyor… Bitirmek için Kaydı durdur düğmesine bas.';
+ }catch(e){
+  $('voiceRecordStatus').textContent='Mikrofon açılamadı. Tarayıcı izinlerini ve mikrofon bağlantısını kontrol et.';
+ }
+}
+function stopVoiceRecording(){
+ if(voiceRecorder&&voiceRecorder.state!=='inactive')voiceRecorder.stop();
+ $('voiceRecordBtn').disabled=false;$('voiceStopBtn').disabled=true;
+}
+function playVoiceRecording(){
+ if(!voiceRecordingUrl)return;
+ const audio=new Audio(voiceRecordingUrl);audio.play().catch(()=>{$('voiceRecordStatus').textContent='Kayıt oynatılamadı.'});
+}
+function deleteVoiceRecording(){
+ if(voiceRecordingUrl){URL.revokeObjectURL(voiceRecordingUrl);voiceRecordingUrl=null}
+ voiceChunks=[];$('voicePlayBtn').disabled=true;$('voiceDeleteBtn').disabled=true;
+ $('voiceRecordStatus').textContent='Kayıt silindi. Yeni bir kayıt yapabilirsin.';
+}
+
+
+const REVIEW_WORDS=[
+ ['🍎','Apple','Elma'],['🐶','Dog','Köpek'],['🐱','Cat','Kedi'],['🍌','Banana','Muz'],['📘','Book','Kitap'],['☀️','Sun','Güneş'],['🏠','House','Ev'],['🌳','Tree','Ağaç'],['💧','Water','Su'],['🚗','Car','Araba'],['🐟','Fish','Balık'],['⭐','Star','Yıldız'],['🥛','Milk','Süt'],['🪑','Chair','Sandalye'],['🌙','Moon','Ay'],['🌸','Flower','Çiçek'],['👟','Shoes','Ayakkabılar'],['🚌','Bus','Otobüs'],['🍞','Bread','Ekmek'],['🦋','Butterfly','Kelebek']
+];
+let reviewIndex=0;
+function reviewQueue(){const saved=localStorage.getItem('lea_review_queue');if(saved!==null)return JSON.parse(saved);const initial=REVIEW_WORDS.map((_,i)=>i);localStorage.setItem('lea_review_queue',JSON.stringify(initial));return initial}
+function drawReview(){
+ const q=reviewQueue(),ids=q;
+ if(!ids.length){$('reviewWord').textContent='Harika! Tüm kelimeleri tekrar ettin.';$('reviewMeaning').hidden=true;$('reviewProgress').textContent='Tekrar listesi tamamlandı.';return}
+ reviewIndex=((reviewIndex%ids.length)+ids.length)%ids.length;
+ const w=REVIEW_WORDS[ids[reviewIndex]];
+ $('reviewEmoji').textContent=w[0];$('reviewWord').textContent=w[1];$('reviewMeaning').textContent=w[2];$('reviewMeaning').hidden=true;
+ $('reviewProgress').textContent=`Tekrar listesinde ${ids.length} kelime · ${reviewIndex+1}/${ids.length}`;
+}
+function revealReview(){$('reviewMeaning').hidden=false;speak(REVIEW_WORDS[reviewQueue()[reviewIndex]][1])}
+function markReview(kind){
+ let q=reviewQueue();if(!q.length)return;
+ const id=q[reviewIndex];
+ if(kind==='known'){
+  q=q.filter(x=>x!==id);let learned=JSON.parse(localStorage.getItem('lea_review_learned')||'[]');if(!learned.includes(id))learned.push(id);
+  localStorage.setItem('lea_review_learned',JSON.stringify(learned));
+ }else {q.splice(reviewIndex,1);q.push(id)}
+ localStorage.setItem('lea_review_queue',JSON.stringify(q));
+ if(!q.length){$('reviewWord').textContent='Harika! Tüm kelimeleri tekrar ettin.';$('reviewMeaning').hidden=true;$('reviewProgress').textContent='Tekrar listesi tamamlandı.';return}
+ reviewIndex=reviewIndex%q.length;drawReview();
+}
+function mondayKey(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x.toISOString().slice(0,10)}
+function missionData(){
+ const history=JSON.parse(localStorage.getItem('lea_activity_history')||'[]');
+ const week=mondayKey();const weekly=history.filter(x=>x.date>=week).length;
+ const known=JSON.parse(localStorage.getItem('lea_known_words')||'[]').length;
+ const stories=JSON.parse(localStorage.getItem('lea_story_done')||'[]').length;
+ const review=JSON.parse(localStorage.getItem('lea_review_learned')||'[]').length;
+ return [
+  {id:'lessons',title:'Tamamla 3 ders',desc:`Bu hafta ${weekly}/3 ders`,done:weekly>=3,reward:5},
+  {id:'words',title:'Öğren 5 kelime',desc:`Kelime listen: ${known}/5`,done:known>=5,reward:5},
+  {id:'stories',title:'Oku 1 hikâye',desc:`Tamamlanan hikâye: ${stories}/1`,done:stories>=1,reward:5},
+  {id:'review',title:'Tekrar et 3 kelime',desc:`Tekrar edilen kelime: ${review}/3`,done:review>=3,reward:5}
+ ];
+}
+function renderMissions(){
+ const tasks=missionData(),key='lea_mission_claim_'+mondayKey(),claimed=JSON.parse(localStorage.getItem(key)||'[]');
+ $('missionDone').textContent=tasks.filter(x=>x.done).length+'/4';
+ $('missionReward').textContent=claimed.reduce((n,id)=>n+(tasks.find(x=>x.id===id)?.reward||0),0)+' ⭐';
+ $('missionList').innerHTML=tasks.map(t=>`<div class="feature"><b>${t.done?'✅':'🎯'} ${t.title}</b><p class="hint">${t.desc}</p><button class="soft" ${!t.done||claimed.includes(t.id)?'disabled':''} onclick="claimMission('${t.id}')">${claimed.includes(t.id)?'Ödül alındı':t.done?'5 yıldız al':'Devam et'}</button></div>`).join('');
+ $('missionNote').textContent='Görevler haftanın başında yenilenir. Tamamladığın her görev için bir kez yıldız alabilirsin.';
+}
+function claimMission(id){
+ const tasks=missionData(),t=tasks.find(x=>x.id===id);if(!t||!t.done)return;
+ const key='lea_mission_claim_'+mondayKey(),claimed=JSON.parse(localStorage.getItem(key)||'[]');if(claimed.includes(id))return;
+ claimed.push(id);localStorage.setItem(key,JSON.stringify(claimed));stars+=t.reward;localStorage.setItem('lea_stars_final',stars);$('stars').textContent=stars;renderMissions();render();
+}
+
+
+const ASSESSMENTS={
+ pre:[
+ ['🍎','Which one is an apple?',['🍎','🚗','🐶'],0,'Apple = elma.'],
+ ['🐱','What is this?',['Dog','Cat','Sun'],1,'Cat = kedi.'],
+ ['🔵','Which colour is blue?',['🔴','🟢','🔵'],2,'Blue = mavi.'],
+ ['👋','How do you say merhaba?',['Hello','Bye','Milk'],0,'Hello = merhaba.'],
+ ['🐶','Dog means…',['Kedi','Köpek','Kuş'],1,'Dog = köpek.'],
+ ['🌞','What is this?',['Moon','Sun','Star'],1,'Sun = güneş.']
+ ],
+ pri:[
+ ['📘','I ___ a student.',['am','is','are'],0,'I ile am kullanılır.'],
+ ['🍎','One apple, two ___.',['apple','apples','appleses'],1,'Çoğul isimlerde çoğunlukla -s eklenir.'],
+ ['🏫','She ___ to school every day.',['go','goes','going'],1,'She ile present simple fiiline -s gelir.'],
+ ['🐈','The cat is ___ the table.',['under','quickly','blue'],0,'Under = altında.'],
+ ['⏰','What time is it? 7:00',['It is seven.','It are seven.','It seven.'],0,'Saat söylerken It is kullanılır.'],
+ ['🍌','I have ___ banana.',['a','an','are'],0,'Banana sessiz sesle başladığı için a kullanılır.']
+ ],
+ mid:[
+ ['📘','If I ___ time, I will call you.',['have','has','had'],0,'First conditional: If + present simple, will + verb.'],
+ ['🚀','She has lived here ___ 2020.',['for','since','during'],1,'Since belirli başlangıç zamanı ile kullanılır.'],
+ ['🧠','This book is ___ than that one.',['interesting','more interesting','most interesting'],1,'Uzun sıfatlarda comparative için more kullanılır.'],
+ ['🌧️','You ___ wear a coat; it is freezing.',['should','might to','can to'],0,'Should tavsiye bildirir.'],
+ ['🕰️','The project ___ yesterday.',['finished','was finished','has finish'],1,'Edilgen geçmiş: was/were + V3.'],
+ ['💬','He asked me where I ___.',['live','lived','will live'],1,'Reported speech içinde zaman genellikle bir adım geriye gider.']
+ ]
+};
+let assessmentItems=[],assessmentAt=0,assessmentScore=0;
+function startAssessment(){
+ assessmentItems=ASSESSMENTS[$('age').value]||ASSESSMENTS.pri;assessmentAt=0;assessmentScore=0;showAssessmentQuestion();
+}
+function showAssessmentQuestion(){
+ const q=assessmentItems[assessmentAt];if(!q){finishAssessment();return}
+ $('assessmentArea').innerHTML=`<div class="feature"><p class="hint">Soru ${assessmentAt+1}/6 · ${assessmentScore} doğru</p><h3>${q[0]} ${q[1]}</h3><div class="featuregrid">${q[2].map((a,i)=>`<button class="soft" onclick="answerAssessment(${i})">${a}</button>`).join('')}</div><p class="hint" id="assessmentFeedback" aria-live="polite"></p></div>`;
+}
+function answerAssessment(choice){
+ const q=assessmentItems[assessmentAt];const buttons=$('assessmentArea').querySelectorAll('button');buttons.forEach(b=>b.disabled=true);
+ const ok=choice===q[3];if(ok)assessmentScore++;
+ $('assessmentFeedback').textContent=(ok?'✅ Doğru! ':'💡 ') + q[4];
+ const advance=()=>{assessmentAt++;showAssessmentQuestion()};
+ setTimeout(advance,950);
+}
+function finishAssessment(){
+ const age=$('age').value,percent=Math.round(assessmentScore/6*100);
+ const band=percent>=84?'Güçlü başlangıç':percent>=50?'Gelişiyor':'Temel konuları pekiştir';
+ localStorage.setItem('lea_assessment_latest',JSON.stringify({age,score:assessmentScore,total:6,percent,date:new Date().toISOString()}));
+ $('assessmentArea').innerHTML=`<div class="feature"><div class="big">${percent>=84?'🌟':percent>=50?'🚀':'🌱'}</div><h3>${assessmentScore}/6 doğru · ${band}</h3><p class="hint">${percent>=84?'Bir sonraki seviyeye yakınsın.':percent>=50?'Biraz pratikle daha da ilerleyebilirsin.':'Kelime ve temel cümle derslerinden başlamanı öneririz.'}</p><button class="primary" onclick="startAssessment()">Yeniden çöz</button></div>`;
+}
+
+const GRAMMAR_QUESTIONS=[
+ ['📘','Verb to be','I ___ a student.',['am','is','are'],0,'I am = Ben ...im.'],
+ ['👨‍👩‍👧','Have got','She ___ got two brothers.',['have','has','having'],1,'He / She / It ile has kullanılır.'],
+ ['⏰','Present Simple','He ___ to school every day.',['go','goes','going'],1,'He / She / It ile fiile -s gelir.'],
+ ['🏃','Present Continuous','They ___ football now.',['play','plays','are playing'],2,'Şu anda yapılan iş: am/is/are + -ing.'],
+ ['🍎','Articles','I have ___ apple.',['a','an','the'],1,'Sesli harfle başlayan kelimelerden önce an kullanılır.'],
+ ['🦁','Plural nouns','One child, two ___.',['childs','children','childes'],1,'Child kelimesinin çoğulu children.'],
+ ['📍','Prepositions','The book is ___ the table.',['on','between','under to'],0,'On = üzerinde.'],
+ ['🔮','Future with will','I think it ___ rain tomorrow.',['will','does','did'],0,'Geleceğe dair tahminlerde will kullanılabilir.'],
+ ['📏','Comparatives','An elephant is ___ than a cat.',['big','bigger','biggest'],1,'İki şeyi karşılaştırırken çoğu kısa sıfata -er gelir.'],
+ ['❓','Question words','___ is your birthday? – In May.',['Where','When','Who'],1,'When = Ne zaman?'],
+ ['🕰️','Past Simple','Yesterday, we ___ to the park.',['go','went','gone'],1,'Go fiilinin Past Simple hâli went.'],
+ ['🌱','Can / can’t','A fish ___ swim.',['can','cans','is'],0,'Yetenek belirtirken can kullanılır.']
+];
+let grammarIndex=0,grammarScore=0,grammarAnswered=false;
+function drawGrammar(){
+ const q=GRAMMAR_QUESTIONS[grammarIndex];grammarAnswered=false;
+ $('grammarEmoji').textContent=q[0];$('grammarTitle').textContent=q[1];$('grammarHint').textContent=q[5];
+ $('grammarProgress').textContent=(grammarIndex+1)+'/'+GRAMMAR_QUESTIONS.length;
+ $('grammarScore').textContent=grammarScore;$('grammarFeedback').textContent='Doğru cevabı seç.';
+ $('grammarNext').disabled=true;
+ $('grammarOptions').innerHTML=q[2].map((x,i)=>`<button class="soft" onclick="answerGrammar(${i})">${x}</button>`).join('');
+}
+function answerGrammar(i){
+ if(grammarAnswered)return;grammarAnswered=true;const q=GRAMMAR_QUESTIONS[grammarIndex],buttons=$('grammarOptions').querySelectorAll('button');
+ buttons.forEach((b,j)=>{b.disabled=true;if(j===q[3])b.style.borderColor='#55c9a8'});
+ if(i===q[3]){grammarScore++;$('grammarFeedback').textContent='Doğru cevap! '+q[5]+' ⭐';playFx('success')}
+ else $('grammarFeedback').textContent='Doğru cevap: '+q[2][q[3]]+'. '+q[5];
+ $('grammarScore').textContent=grammarScore;$('grammarNext').disabled=false;
+}
+function nextGrammarQuestion(){
+ if(!grammarAnswered)return;
+ if(grammarIndex<GRAMMAR_QUESTIONS.length-1){grammarIndex++;drawGrammar();return}
+ $('grammarTitle').textContent='Atölye tamamlandı!';$('grammarOptions').innerHTML='';
+ $('grammarFeedback').textContent=`${GRAMMAR_QUESTIONS.length} sorudan ${grammarScore} doğru yaptın.`;
+ const key='lea_grammar_done_'+new Date().toISOString().slice(0,10);
+ if(!localStorage.getItem(key)){localStorage.setItem(key,'1');const reward=Math.round(grammarScore/3);stars+=reward;localStorage.setItem('lea_stars_final',stars);$('stars').textContent=stars;render()}
+ $('grammarNext').disabled=true;$('grammarNext').textContent='Tamamlandı';
+}
+function restartGrammar(){grammarIndex=0;grammarScore=0;$('grammarNext').textContent='Sonraki soru →';drawGrammar()}
+
+const ROLEPLAYS=[
+ {title:'At the School',emoji:'🏫',situation:'Okulda yeni bir arkadaşınla tanış.',turns:[
+  {other:'Hello! What is your name?',options:['My name is Alex.','I am ten years old.','Good night!'],correct:0,reply:'Nice to meet you, Alex!'},
+  {other:'How old are you?',options:['I like apples.','I am nine years old.','It is blue.'],correct:1,reply:'That is great!'},
+  {other:'What is your favorite subject?',options:['My favorite subject is English.','I am fine, thanks.','See you yesterday.'],correct:0,reply:'English is fun! Let’s learn together.'}
+ ]},
+ {title:'At the Café',emoji:'🥪',situation:'Bir kafede içecek sipariş et.',turns:[
+  {other:'Hello! What would you like?',options:['I would like orange juice, please.','I am a student.','It is my pencil.'],correct:0,reply:'Of course! One orange juice.'},
+  {other:'Would you like a sandwich?',options:['Yes, please.','I am twelve.','It is sunny.'],correct:0,reply:'Great choice!'},
+  {other:'Here you are. Anything else?',options:['No, thank you.','My name is Mia.','I can swim.'],correct:0,reply:'Enjoy your snack!'}
+ ]},
+ {title:'At the Toy Shop',emoji:'🧸',situation:'Oyuncakçıda sevdiğin oyuncağı sor.',turns:[
+  {other:'Can I help you?',options:['I am going home.','I am looking for a teddy bear.','It is Monday.'],correct:1,reply:'Here is a lovely teddy bear.'},
+  {other:'What color do you like?',options:['I like brown.','I am hungry.','I have two sisters.'],correct:0,reply:'This brown bear is very soft.'},
+  {other:'Would you like to buy it?',options:['Yes, please.','I can dance.','Good morning yesterday.'],correct:0,reply:'Wonderful! Have a nice day.'}
+ ]},
+ {title:'Meeting a New Friend',emoji:'🤝',situation:'Parkta yeni biriyle tanış.',turns:[
+  {other:'Hi! Can we play together?',options:['Yes, that sounds fun!','I am eating breakfast.','It is a window.'],correct:0,reply:'Great! What game shall we play?'},
+  {other:'Do you like football?',options:['Yes, I do.','I am seven o’clock.','She is my mother.'],correct:0,reply:'Me too! Let’s play.'},
+  {other:'Thank you for playing!',options:['You are welcome!','It is a pencil.','I have a blue bag.'],correct:0,reply:'See you next time!'}
+ ]}
+];
+let roleIndex=0,roleStep=0,roleScore=0;
+function renderRoleplay(){
+ const r=ROLEPLAYS[roleIndex],t=r.turns[roleStep];
+ $('roleEmoji').textContent=r.emoji;$('roleTitle').textContent=r.title;$('roleSituation').textContent=r.situation;
+ $('roleDialogue').innerHTML=`<div class="dialogue-bubble other"><b>Partner</b><p>${t.other}</p><button class="soft" onclick="speak('${t.other.replace(/'/g,"\\'")}')">🔊 Dinle</button></div>`;
+ $('roleChoices').innerHTML=t.options.map((x,i)=>`<button class="soft" onclick="answerRoleplay(${i})">${x}</button>`).join('');
+ $('roleFeedback').textContent=`Konuşma ${roleStep+1}/3 · Doğru cevabı seç.`;
+}
+function answerRoleplay(i){
+ const r=ROLEPLAYS[roleIndex],t=r.turns[roleStep],buttons=$('roleChoices').querySelectorAll('button');
+ buttons.forEach(b=>b.disabled=true);
+ if(i===t.correct){roleScore++;$('roleFeedback').textContent='Harika cevap! '+t.reply;playFx('success');speak(t.options[i]);}
+ else $('roleFeedback').textContent='Güzel deneme. Önerilen cevap: '+t.options[t.correct];
+ $('roleDialogue').innerHTML+=`<div class="dialogue-bubble child"><b>You</b><p>${t.options[t.correct]}</p></div><div class="dialogue-bubble other"><b>Partner</b><p>${t.reply}</p></div>`;
+ const next=document.createElement('button');next.className='primary';next.textContent=roleStep===2?'Konuşmayı bitir':'Devam et →';next.onclick=advanceRoleplay;$('roleChoices').appendChild(next);
+}
+function advanceRoleplay(){
+ if(roleStep<2){roleStep++;renderRoleplay();return}
+ $('roleChoices').innerHTML='';$('roleFeedback').textContent=`Konuşma tamamlandı! ${roleScore}/3 doğru cevap.`;
+ if(roleScore>=2){const key='lea_role_award_'+roleIndex+'_'+new Date().toISOString().slice(0,10);if(!localStorage.getItem(key)){localStorage.setItem(key,'1');stars+=4;localStorage.setItem('lea_stars_final',stars);$('stars').textContent=stars;render()}}
+}
+function restartRoleplay(){roleStep=0;roleScore=0;renderRoleplay()}
+function nextRoleplay(){roleIndex=(roleIndex+1)%ROLEPLAYS.length;restartRoleplay()}
+
+const DAILY_WORDS=[
+ ['🍓','Strawberry',['Apple','Strawberry','Banana'],1],
+ ['🐘','Elephant',['Elephant','Tiger','Rabbit'],0],
+ ['🚲','Bicycle',['Car','Bus','Bicycle'],2],
+ ['🥕','Carrot',['Potato','Carrot','Tomato'],1],
+ ['🦋','Butterfly',['Bee','Butterfly','Bird'],1],
+ ['🌧️','Rain',['Snow','Wind','Rain'],2],
+ ['🪥','Toothbrush',['Toothbrush','Comb','Soap'],0],
+ ['🧊','Ice',['Fire','Ice','Water'],1],
+ ['🧦','Socks',['Shoes','Hat','Socks'],2],
+ ['🌻','Sunflower',['Rose','Sunflower','Tulip'],1]
+];
+function dailyWordIndex(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000))%DAILY_WORDS.length}
+function renderDailyWord(){
+ const w=DAILY_WORDS[dailyWordIndex()],key='lea_daily_word_'+new Date().toISOString().slice(0,10);
+ $('dailyWordEmoji').textContent=w[0];$('dailyWordPrompt').textContent='Bu kelimenin İngilizcesi hangisi?';
+ const doneToday=localStorage.getItem(key)==='1';
+ $('dailyWordChoices').innerHTML=w[2].map((x,i)=>`<button class="soft" ${doneToday?'disabled':''} onclick="answerDailyWord(${i})">${x}</button>`).join('');
+ $('dailyWordFeedback').textContent=doneToday?'Bugünün kelime meydan okumasını tamamladın! ⭐':'Doğru cevabı seç ve yıldız kazan!';
+}
+function answerDailyWord(i){
+ const w=DAILY_WORDS[dailyWordIndex()],key='lea_daily_word_'+new Date().toISOString().slice(0,10);
+ if(localStorage.getItem(key)==='1')return;
+ if(i===w[3]){
+  localStorage.setItem(key,'1');stars+=3;localStorage.setItem('lea_stars_final',stars);
+  $('dailyWordFeedback').textContent='Doğru! '+w[1]+' · +3 yıldız kazandın!';speak(w[1]);$('stars').textContent=stars;
+  $('dailyWordChoices').querySelectorAll('button').forEach(b=>b.disabled=true);render();
+ }else $('dailyWordFeedback').textContent='Tekrar dene! İpucu: '+w[0];
+}
+
+const BUILDER_WORDS=[
+ ['🍎','Apple','Elma'],['🐱','Cat','Kedi'],['🐶','Dog','Köpek'],['🍌','Banana','Muz'],['📘','Book','Kitap'],['☀️','Sun','Güneş'],['🏠','House','Ev'],['🌳','Tree','Ağaç'],['💧','Water','Su'],['🚗','Car','Araba'],['🐟','Fish','Balık'],['⭐','Star','Yıldız']
+];
+let builderIndex=0,builderAnswer=[],builderLetters=[];
+function setupBuilder(){
+ const w=BUILDER_WORDS[builderIndex%BUILDER_WORDS.length];builderAnswer=[];builderLetters=w[1].split('').map((ch,i)=>({ch,id:i})).sort(()=>Math.random()-.5);
+ $('builderEmoji').textContent=w[0];$('builderPrompt').textContent=`${w[2]} kelimesinin İngilizcesini oluştur`;
+ renderBuilder();
+}
+function renderBuilder(){
+ const w=BUILDER_WORDS[builderIndex%BUILDER_WORDS.length];
+ $('builderSlots').innerHTML=Array.from({length:w[1].length},(_,i)=>`<button class="letter-slot" onclick="removeBuilderLetter(${i})">${builderAnswer[i]?.ch||'_'}</button>`).join('');
+ $('builderLetters').innerHTML=builderLetters.map((x,i)=>`<button class="letter-tile" ${x.used?'disabled':''} onclick="chooseBuilderLetter(${i})">${x.ch}</button>`).join('');
+}
+function chooseBuilderLetter(i){
+ const x=builderLetters[i];if(!x||x.used||builderAnswer.length>=BUILDER_WORDS[builderIndex%BUILDER_WORDS.length][1].length)return;
+ x.used=true;builderAnswer.push(x);renderBuilder();
+}
+function removeBuilderLetter(i){
+ if(!builderAnswer[i])return;const x=builderAnswer.splice(i,1)[0];x.used=false;renderBuilder();
+}
+function resetBuiltWord(){builderAnswer=[];builderLetters.forEach(x=>x.used=false);renderBuilder();$('builderFeedback').textContent='Tekrar deneyebilirsin.'}
+function checkBuiltWord(){
+ const target=BUILDER_WORDS[builderIndex%BUILDER_WORDS.length][1];
+ const value=builderAnswer.map(x=>x.ch).join('');
+ if(value.toLowerCase()===target.toLowerCase()){
+  $('builderFeedback').textContent='Harika! Kelimeyi doğru oluşturdun! ⭐';playFx('success');
+  const key='lea_builder_done';let arr=JSON.parse(localStorage.getItem(key)||'[]');const id=builderIndex%BUILDER_WORDS.length;
+  if(!arr.includes(id)){arr.push(id);localStorage.setItem(key,JSON.stringify(arr));stars+=2;localStorage.setItem('lea_stars_final',stars);$('stars').textContent=stars;render()}
+  speak(target);
+ }else $('builderFeedback').textContent='Henüz olmadı. Harflerin sırasını kontrol et.';
+}
+function nextBuiltWord(){builderIndex=(builderIndex+1)%BUILDER_WORDS.length;setupBuilder();$('builderFeedback').textContent='Yeni kelime hazır!'}
+function renderLearningPath(){
+ const a=$('age').value,L=DATA[a]||[],completed=L.filter(x=>done.includes(a+'-'+x[0])).length;
+ const steps=[{n:'Başlangıç',need:0,icon:'🌱'},{n:'Kelime kaşifi',need:3,icon:'🔎'},{n:'Cümle kurucu',need:7,icon:'🧩'},{n:'İngilizce yıldızı',need:12,icon:'🌟'}];
+ $('pathOverview').innerHTML=steps.map(s=>{const unlocked=completed>=s.need;return `<div class="feature" style="opacity:${unlocked?1:.55}"><div class="big">${unlocked?s.icon:'🔒'}</div><b>${s.n}</b><p class="hint">${s.need===0?'Yolculuk başladı':s.need+' ders tamamla'}</p><div class="meter"><i style="width:${Math.min(100,completed/Math.max(1,s.need)*100)}%"></i></div></div>`}).join('');
+ $('pathMessage').textContent=`${completed}/${L.length} ders tamamlandı. ${Math.max(0,3-completed)} ders sonra Kelime Kaşifi durağına ulaşacaksın.`;
+}
+
+const MATCH_SETS=[
+ [['🍎','Apple','Elma'],['🐶','Dog','Köpek'],['📘','Book','Kitap'],['☀️','Sun','Güneş'],['🚗','Car','Araba'],['💧','Water','Su']],
+ [['🍌','Banana','Muz'],['🐱','Cat','Kedi'],['🏠','House','Ev'],['🌙','Moon','Ay'],['🪑','Chair','Sandalye'],['🌳','Tree','Ağaç']],
+ [['👩','Mother','Anne'],['👨','Father','Baba'],['⚽','Football','Futbol'],['🎒','Bag','Çanta'],['🥛','Milk','Süt'],['🖊️','Pen','Kalem']]
+];
+let matchCards=[],matchFirst=null,matchLock=false,matchCount=0,matchMoves=0,matchSet=0;
+function startMatchGame(){
+ matchSet=Math.floor(Math.random()*MATCH_SETS.length);const pairs=MATCH_SETS[matchSet];
+ matchCards=pairs.flatMap((p,i)=>[{id:i+'e',pair:i,label:p[1],kind:'en',emoji:p[0]},{id:i+'t',pair:i,label:p[2],kind:'tr',emoji:p[0]}]);
+ for(let i=matchCards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[matchCards[i],matchCards[j]]=[matchCards[j],matchCards[i]]}
+ matchFirst=null;matchLock=false;matchCount=0;matchMoves=0;drawMatchGame();
+ $('matchFeedback').textContent='İngilizce ve Türkçe eşlerini bul!';
+}
+function drawMatchGame(){
+ $('matchPairs').textContent=matchCount+'/6';$('matchMoves').textContent=matchMoves;
+ $('matchBest').textContent=localStorage.getItem('lea_match_best')||'—';
+ $('matchBoard').innerHTML=matchCards.map((c,i)=>`<button class="soft" style="min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px" ${c.matched?'disabled':''} onclick="flipMatchCard(${i})">${c.matched?'<span style="font-size:23px">'+c.emoji+'</span><b>'+c.label+'</b>':'<span style="font-size:26px">❔</span><b>Kartı aç</b>'}</button>`).join('');
+}
+function flipMatchCard(i){
+ if(matchLock||matchCards[i].matched||matchFirst===i)return;
+ const c=matchCards[i],btn=$('matchBoard').children[i];
+ if(c.kind==='en')speak(c.label);
+ btn.innerHTML=`<span style="font-size:23px">${c.emoji}</span><b>${c.label}</b>`;
+ btn.disabled=true;
+ if(matchFirst===null){matchFirst=i;return}
+ matchMoves++;const first=matchCards[matchFirst];
+ if(first.pair===c.pair&&first.kind!==c.kind){
+  first.matched=true;c.matched=true;matchCount++;matchFirst=null;
+  $('matchFeedback').textContent='Harika! Doğru eşleşme ⭐';playFx('success');drawMatchGame();
+  if(matchCount===6){
+   $('matchFeedback').textContent=`Tebrikler! 6 çifti ${matchMoves} hamlede buldun.`;
+   let best=+(localStorage.getItem('lea_match_best')||'0');if(!best||matchMoves<best)localStorage.setItem('lea_match_best',matchMoves);
+   const award='lea_match_award_'+new Date().toISOString().slice(0,10);
+   if(!localStorage.getItem(award)){stars+=5;localStorage.setItem('lea_stars_final',stars);localStorage.setItem(award,'1');$('stars').textContent=stars;render()}
+  }
+ }else{
+  matchLock=true;$('matchFeedback').textContent='Yaklaştın! Bir sonraki eşleşmeyi dene.';
+  setTimeout(()=>{matchCards[matchFirst].matched=false;matchFirst=null;matchLock=false;drawMatchGame()},700);
+ }
+ $('matchMoves').textContent=matchMoves;
+}
+
+const STORYBOOK=[
+ {id:'lost-puppy',title:'The Lost Puppy',level:'Başlangıç · A0',emoji:'🐶',lines:['Tom has a little puppy.','The puppy is brown.','One day, the puppy is not in the garden.','Tom looks under the tree.','The puppy is sleeping next to a red ball.','Tom is happy.'],qs:[['What pet does Tom have?',['A cat','A puppy','A bird'],1],['What color is the puppy?',['Brown','White','Black'],0],['Where is the puppy sleeping?',['In the house','Under the car','Next to a red ball'],2]]},
+ {id:'rainy-day',title:'A Rainy Day',level:'Başlangıç · A0',emoji:'🌧️',lines:['Mia looks out of the window.','It is raining today.','She takes her yellow umbrella.','Mia puts on her blue boots.','She jumps in a small puddle.','Splash! Mia laughs.'],qs:[['What is the weather like?',['Sunny','Rainy','Snowy'],1],['What color is Mia’s umbrella?',['Yellow','Green','Pink'],0],['What does Mia jump in?',['A puddle','A lake','A box'],0]]},
+ {id:'the-kind-robot',title:'The Kind Robot',level:'Temel · A1',emoji:'🤖',lines:['Ben has a small robot called Robo.','Robo can carry books and clean the desk.','One morning, Ben sees his friend Lily.','Lily has dropped all her pencils.','Robo helps Lily pick them up.','Lily smiles and says, “Thank you, Robo!”'],qs:[['What is the robot’s name?',['Bobo','Robo','Rita'],1],['What has Lily dropped?',['Her books','Her shoes','Her pencils'],2],['How does Robo help Lily?',['He picks up the pencils','He cooks lunch','He opens a door'],0]]}
+,
+ {id:'market-day',title:'Market Day',level:'Başlangıç · A0',emoji:'🍎',lines:['Sara goes to the market with her dad.','They see red apples and yellow bananas.','Sara chooses three apples.','Dad buys some fresh bread.','They walk home together.'],qs:[['Who goes to the market with Sara?',['Her dad','Her teacher','Her friend'],0],['What color are the bananas?',['Blue','Yellow','Purple'],1],['How many apples does Sara choose?',['One','Two','Three'],2]]},
+ {id:'the-little-turtle',title:'The Little Turtle',level:'Başlangıç · A0',emoji:'🐢',lines:['Tilly is a little green turtle.','She lives near a big pond.','Tilly sees a butterfly on a flower.','She moves slowly to the sunny rock.','Tilly rests and smiles.'],qs:[['What animal is Tilly?',['A rabbit','A turtle','A fish'],1],['Where does Tilly live?',['Near a pond','In a tree','In a house'],0],['What does Tilly see?',['A butterfly','A puppy','A bird'],0]]},
+ {id:'space-trip',title:'A Trip to Space',level:'Temel · A1',emoji:'🚀',lines:['Leo puts on his astronaut suit.','His rocket is ready to fly.','He sees the bright moon and many stars.','A friendly robot waves at him.','Leo writes a message about his amazing trip.'],qs:[['What does Leo put on?',['A raincoat','An astronaut suit','A school uniform'],1],['What does he see?',['The moon and stars','A big ocean','A forest'],0],['Who waves at Leo?',['A teacher','A dog','A friendly robot'],2]]},
+ {id:'the-helpful-neighbors',title:'Helpful Neighbors',level:'Temel · A1',emoji:'🏡',lines:['Mr. Green is carrying a heavy box.','His neighbor Ava sees him.','She asks, “Can I help you?”','Together, they carry the box inside.','Mr. Green says, “Thank you for your help!”'],qs:[['What is Mr. Green carrying?',['A heavy box','A small cat','A red bag'],0],['What does Ava ask?',['Where is the park?','Can I help you?','What time is it?'],1],['How do they carry the box?',['Together','By bus','Alone'],0]]},
+ {id:'the-weekend-plan',title:'The Weekend Plan',level:'Orta · A2',emoji:'🗓️',lines:['Nora and her cousin are planning Saturday.','If the weather is sunny, they will ride their bikes.','They might have a picnic near the lake.','Nora packs sandwiches and two bottles of water.','They are excited about their day outdoors.'],qs:[['What are Nora and her cousin planning?',['A school test','Saturday','A birthday party'],1],['What will they do if it is sunny?',['Ride their bikes','Stay in bed','Go shopping'],0],['What does Nora pack?',['Books and pencils','Sandwiches and water','A football'],1]]}
+];
+let activeStory=null,storyQ=0,storyCorrect=0;
+function renderStories(){
+ $('storyChoices').innerHTML=STORYBOOK.map((s,i)=>`<div class="feature"><div class="big">${s.emoji}</div><b>${s.title}</b><p class="hint">${s.level} · ${s.qs.length} soru</p><button class="primary full" onclick="openStory(${i})">Hikâyeyi oku →</button></div>`).join('');
+}
+function openStory(i){
+ activeStory=STORYBOOK[i];storyQ=0;storyCorrect=0;
+ $('storyReader').hidden=false;$('storyTitle').textContent=activeStory.emoji+' '+activeStory.title;
+ $('storyLevel').textContent=activeStory.level;
+ $('storyText').innerHTML=(activeStory.id==='lost-puppy'?'<img src="assets/story-puppy.webp" alt="Tom and his puppy in the garden" style="width:100%;max-height:300px;object-fit:cover;border-radius:18px;margin:8px 0 14px">':'')+activeStory.lines.map(x=>`<p style="margin:8px 0">${x}</p>`).join('');
+ $('storyFeedback').textContent='';$('storyReader').scrollIntoView({behavior:'smooth',block:'nearest'});showStoryQuestion();
+}
+function closeStory(){$('storyReader').hidden=true;if('speechSynthesis'in window)speechSynthesis.cancel()}
+function readStory(){if(!activeStory)return;const clips={'market-day':'assets/audio/stories/market-day.mp3','the-little-turtle':'assets/audio/stories/little-turtle.mp3','space-trip':'assets/audio/stories/space-trip.mp3','the-helpful-neighbors':'assets/audio/stories/helpful-neighbors.mp3','the-weekend-plan':'assets/audio/stories/weekend-plan.mp3'};const src=clips[activeStory.id];if(src){const a=new Audio(src);a.play().catch(()=>speak(activeStory.lines.join(' ')))}else speak(activeStory.lines.join(' '))}
+function showStoryQuestion(){
+ const q=activeStory.qs[storyQ];$('storyQuestion').textContent=`${storyQ+1}/3 · ${q[0]}`;
+ $('storyAnswers').innerHTML=q[1].map((a,i)=>`<button class="soft" onclick="answerStory(${i})">${a}</button>`).join('');
+ $('nextStoryQuestion').hidden=true;
+}
+function answerStory(i){
+ const q=activeStory.qs[storyQ];const buttons=$('storyAnswers').querySelectorAll('button');buttons.forEach(b=>b.disabled=true);
+ if(i===q[2]){storyCorrect++;$('storyFeedback').textContent='Doğru cevap! Harika! ⭐';playFx('success')}
+ else $('storyFeedback').textContent='Güzel deneme! Doğru cevap: '+q[1][q[2]];
+ $('nextStoryQuestion').hidden=false;
+}
+function nextStoryQuestion(){
+ if(storyQ<2){storyQ++;showStoryQuestion();$('storyFeedback').textContent='';return}
+ $('storyQuestion').textContent='Hikâye tamamlandı!';$('storyAnswers').innerHTML='';
+ $('storyFeedback').textContent=`${activeStory.qs.length} sorudan ${storyCorrect} doğru yaptın.`;
+ if(storyCorrect>=2){const key='lea_story_done';let completed=JSON.parse(localStorage.getItem(key)||'[]');if(!completed.includes(activeStory.id)){completed.push(activeStory.id);localStorage.setItem(key,JSON.stringify(completed));stars+=3;localStorage.setItem('lea_stars_final',stars);$('stars').textContent=stars;render()}}
+ $('nextStoryQuestion').hidden=true;
+}
+
+function learnerLevel(){return stars>=150?'A2':stars>=60?'A1':'A0'}
+function updateParentDashboard(){
+ const known=JSON.parse(localStorage.getItem('lea_known_words')||'[]');
+ const storiesDone=JSON.parse(localStorage.getItem('lea_story_done')||'[]').length;
+ $('pLevel').textContent=learnerLevel();
+ const history=JSON.parse(localStorage.getItem('lea_activity_history')||'[]');
+ const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);const key=d.toISOString().slice(0,10);days.push({key,label:['P','S','Ç','P','C','C','P'][d.getDay()]||'•',count:history.filter(x=>x.date===key).length})}
+ const max=Math.max(1,...days.map(x=>x.count));
+ $('weeklyProgress').innerHTML=days.map(x=>`<div class="weekday"><div class="weekbar"><i style="height:${Math.max(5,x.count/max*100)}%"></i></div><small>${x.label}</small></div>`).join('');
+ const total=days.reduce((n,x)=>n+x.count,0);
+ const prevStart=new Date();prevStart.setHours(0,0,0,0);prevStart.setDate(prevStart.getDate()-13);
+ const prevEnd=new Date();prevEnd.setHours(23,59,59,999);prevEnd.setDate(prevEnd.getDate()-7);
+ const previous=history.filter(x=>{const d=new Date(x.date+'T12:00:00');return d>=prevStart&&d<=prevEnd}).length;
+ const diff=total-previous,trend=diff>0?`Önceki haftaya göre ${diff} ders fazla`:diff<0?`Önceki haftaya göre ${Math.abs(diff)} ders az`:'Önceki haftayla aynı';
+ $('weeklySummary').textContent=`Son 7 gün: ${total} ders · Önceki 7 gün: ${previous} ders. ${trend}.`;
+ $('parentSummary').textContent=`${done.length} ders, ${storiesDone} hikâye tamamlandı; ${known.length} kelime öğrenildi. ${learnerLevel()} seviyesi için ${Math.max(0,(learnerLevel()==='A0'?60:learnerLevel()==='A1'?150:150)-stars)} yıldız daha kazan.`;
+ const badges=[];if(done.length>=1)badges.push('🌟 İlk ders');if(done.length>=5)badges.push('📚 5 ders');if(known.length>=10)badges.push('🧠 10 kelime');if(stars>=50)badges.push('🏅 50 yıldız');
+ $('parentBadges').textContent=badges.length?'Kazanılan rozetler: '+badges.join(' · '):'İlk rozet için bir ders tamamla.';
+}
+function render(){let L=items(),a=$('age').value,q=($('lessonSearch')?.value||'').toLowerCase();L=L.filter(x=>(x[2]+' '+x[3]).toLowerCase().includes(q));$('lessons').innerHTML=L.map((x,i)=>{let locked=i>1&&!isPremium;return `<article class="lesson"><div class="pic">${x[1]}</div><h3>${x[2]} ${locked?'🔒':''}</h3><p>${x[3]}</p><button class="${locked?'gold':'primary'} full" onclick="${locked?'showPremium()':`openLesson(${i})`}">${locked?'💎 Premium ile aç':'Derse başla →'}</button><div class="meter"><i style="width:${done.includes(a+'-'+x[0])?'100':'0'}%"></i></div></article>`}).join('');$('stars').textContent=stars;$('done').textContent=done.length;$('goal').textContent=Math.min(2,L.filter(x=>done.includes(a+'-'+x[0])).length)+'/2';$('level').textContent=1+Math.floor(stars/25);$('pDone').textContent=done.length;$('pStars').textContent=stars;$('pWords').textContent=JSON.parse(localStorage.getItem('lea_known_words')||'[]').length;$('premiumState').textContent=isPremium?'Premium':'Ücretsiz';$('streak').textContent=localStorage.getItem('lea_streak')||'1';updateParentDashboard();renderLearningPath();renderMissions()}
+function dailyChallenge(){let key='lea_daily_'+new Date().toISOString().slice(0,10);if(localStorage.getItem(key)){$('dailyFeedback').textContent='Bugünkü görev zaten tamamlandı. Harikasın!';return}localStorage.setItem(key,'1');stars+=3;localStorage.setItem('lea_stars_final',stars);$('dailyFeedback').textContent='Görev tamamlandı! +3 yıldız kazandın ⭐';$('stars').textContent=stars;$('level').textContent=1+Math.floor(stars/25);$('pStars').textContent=stars}
+
+let flashIndex=0,flashRevealed=false;
+function allWords(){return items().filter(x=>Array.isArray(x[4])).flatMap(x=>x[4].map(w=>({emoji:w[0],en:w[1],tr:w[2]})))}
+function drawFlash(){let ws=allWords();if(!ws.length)return;flashIndex%=ws.length;let w=ws[flashIndex];$('flashEmoji').textContent=w.emoji;$('flashWord').textContent=w.en;$('flashTranslation').textContent=flashRevealed?w.tr:'Türkçesini görmek için dokun';$('flashCount').textContent=`Kelime kartı ${flashIndex+1} / ${ws.length}`;flashRevealed=false}
+$('flashReveal').onclick=()=>{flashRevealed=true;drawFlashReveal()};
+function drawFlashReveal(){let w=allWords()[flashIndex];$('flashTranslation').textContent=w.tr}
+$('flashSpeak').onclick=()=>speak(allWords()[flashIndex]?.en||'');
+$('flashNext').onclick=()=>{flashIndex++;drawFlash()};
+$('flashKnow').onclick=()=>{let key='lea_known_words';let known=JSON.parse(localStorage.getItem(key)||'[]');let w=allWords()[flashIndex];if(w&&!known.includes(w.en)){known.push(w.en);localStorage.setItem(key,JSON.stringify(known));stars++;localStorage.setItem('lea_stars_final',stars);$('stars').textContent=stars;$('pStars').textContent=stars;$('pWords').textContent=known.length}flashIndex++;drawFlash()};
+
+
+
+
+const SPEAK_ITEMS=[
+['👋','Hello! How are you?','Merhaba! Nasılsın?'],
+['😊','I am happy today.','Bugün mutluyum.'],
+['🍎','I like apples and bananas.','Elma ve muz severim.'],
+['🏫','My school is near the park.','Okulum parkın yakınında.'],
+['🐶','My favourite animal is a dog.','En sevdiğim hayvan köpektir.'],
+['📚','I read a book every night.','Her gece kitap okurum.'],
+['⚽','Can you play football with me?','Benimle futbol oynayabilir misin?'],
+['💧','Could I have some water, please?','Biraz su alabilir miyim lütfen?'],
+['🌍','We should protect our planet.','Gezegenimizi korumalıyız.'],
+['✈️','I am going to travel next summer.','Gelecek yaz seyahat edeceğim.'],
+['🎯','Practice makes progress.','Pratik yapmak ilerleme sağlar.'],
+['🤝','It is nice to meet you.','Tanıştığıma memnun oldum.'],
+['🚻','Where is the bathroom?','Tuvalet nerede?'],
+['🥪','I would like a sandwich.','Bir sandviç istiyorum.'],
+['🆘','Can you help me?','Bana yardım edebilir misin?'],
+['🕒','What time is it?','Saat kaç?'],
+['🔵','My favorite color is blue.','En sevdiğim renk mavidir.'],
+['🚌','I go to school by bus.','Okula otobüsle giderim.'],
+['📖','She is reading a book.','O kitap okuyor.'],
+['🌷','We are playing in the garden.','Bahçede oynuyoruz.'],
+['➡️','Turn right at the corner.','Köşeden sağa dön.'],
+['📞','I will call you tomorrow.','Seni yarın arayacağım.'],
+['🔁','Could you repeat that?','Bunu tekrar edebilir misiniz?'],
+['🌞','Have a wonderful day!','Harika bir gün geçir!']
+];
+let speakIndex=0,speakAttempts=+(localStorage.getItem('lea_speak_attempts')||0),speakWins=+(localStorage.getItem('lea_speak_wins')||0);
+function drawSpeaking(){let q=SPEAK_ITEMS[speakIndex];$('speakEmoji').textContent=q[0];$('speakPrompt').textContent=q[1];$('speakTranslation').textContent=q[2];$('speakProgress').textContent=`İfade ${speakIndex+1} / ${SPEAK_ITEMS.length}`;$('speakFeedback').textContent='Örneği dinle ve ardından tekrar et.'}
+function recordSpeaking(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('speakFeedback').textContent='Bu tarayıcı konuşma tanımayı desteklemiyor. Örnek sesi dinleyip tekrar edebilirsin.';return}let r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=1;$('speakFeedback').textContent='Seni dinliyorum…';r.onresult=e=>{let said=e.results[0][0].transcript;let expected=SPEAK_ITEMS[speakIndex][1];let norm=x=>x.toLowerCase().replace(/[^a-z0-9 ]/g,'').trim();let a=norm(said),b=norm(expected);let words=b.split(/\s+/);let matched=words.filter(w=>a.includes(w)).length;let pct=Math.round(matched/words.length*100);speakAttempts++;localStorage.setItem('lea_speak_attempts',speakAttempts);$('speakAttempts').textContent=speakAttempts;if(pct>=70){speakWins++;localStorage.setItem('lea_speak_wins',speakWins);stars++;localStorage.setItem('lea_stars_final',stars);$('stars').textContent=stars;$('pStars').textContent=stars;$('speakWins').textContent=speakWins;$('speakFeedback').textContent=`Güzel deneme! ${pct}% kelime eşleşmesi. Duyduğum: “${said}” ⭐`;playFx('success')}else $('speakFeedback').textContent=`Biraz daha çalışalım: ${pct}% kelime eşleşmesi. Duyduğum: “${said}”`;};r.onerror=()=>{$('speakFeedback').textContent='Mikrofon iznini ve tarayıcı desteğini kontrol et.'};r.start()}
+$('speakExample').onclick=()=>speak(SPEAK_ITEMS[speakIndex][1]);$('speakRecord').onclick=recordSpeaking;$('speakNext').onclick=()=>{speakIndex=(speakIndex+1)%SPEAK_ITEMS.length;drawSpeaking()};
+const LISTEN_ITEMS=[
+['Good morning, everyone.','Herkese günaydın.','İyi geceler.','Hoşça kalın.'],
+['Where is the library?','Kütüphane nerede?','Saat kaç?','Adın ne?'],
+['I would like a glass of water.','Bir bardak su istiyorum.','Bir kitap istiyorum.','Eve gitmek istiyorum.'],
+['My brother is twelve years old.','Erkek kardeşim on iki yaşında.','Kız kardeşim on yaşında.','Babam kırk yaşında.'],
+['The train leaves at nine o’clock.','Tren saat dokuzda hareket ediyor.','Otobüs saat sekizde geliyor.','Uçak gecikti.'],
+['Please turn left at the traffic lights.','Lütfen trafik ışıklarından sola dön.','Köprüden sağa dön.','Burada dur.'],
+['We should recycle plastic bottles.','Plastik şişeleri geri dönüştürmeliyiz.','Daha fazla su içmeliyiz.','Ağaçları kesmeliyiz.'],
+['I have never visited Canada.','Kanada’yı hiç ziyaret etmedim.','Kanada’da yaşıyorum.','Yarın Kanada’ya gidiyorum.'],
+['Could you speak more slowly, please?','Lütfen daha yavaş konuşabilir misiniz?','Lütfen daha yüksek sesle şarkı söyle.','Bana yardım eder misin?'],
+['The weather will be sunny tomorrow.','Yarın hava güneşli olacak.','Bugün hava yağmurlu.','Dün kar yağdı.'],
+['She has been learning English for two years.','İki yıldır İngilizce öğreniyor.','İki yıl önce İngilizce öğrendi.','İngilizce öğretmeyi seviyor.'],
+['If it rains, we will stay at home.','Yağmur yağarsa evde kalacağız.','Güneş açarsa dışarı çıkacağız.','Evde yağmur yağıyor.'],
+['Can you open the window, please?','Pencereyi açabilir misin lütfen?','Kapıyı kapatabilir misin?','Işığı yakabilir misin?'],
+['My parents are cooking dinner.','Annem ve babam akşam yemeği hazırlıyor.','Arkadaşlarım futbol oynuyor.','Öğretmenim kitap okuyor.'],
+['The museum is opposite the bank.','Müze bankanın karşısında.','Müze okulun arkasında.','Müze parkın yanında.'],
+['I forgot my umbrella at home.','Şemsiyemi evde unuttum.','Çantamı okulda buldum.','Ayakkabılarımı dışarıda bıraktım.'],
+['We are going to visit our grandparents.','Büyükannemizi ve büyükbabamızı ziyaret edeceğiz.','Arkadaşlarımızı arayacağız.','Pazara gideceğiz.'],
+['Please write your answer in your notebook.','Lütfen cevabını defterine yaz.','Lütfen kitabını kapat.','Lütfen tahtaya bak.'],
+['If it rains, we will stay inside.','Yağmur yağarsa içeride kalacağız.','Güneş açarsa yüzmeye gideceğiz.','Hava soğuk olduğu için koşacağız.'],
+['I have been waiting for twenty minutes.','Yirmi dakikadır bekliyorum.','Yirmi dakika uyudum.','Yirmi kitap okudum.']
+];
+let listenIndex=0,listenScore=0,listenAnswered=false;
+function drawListening(){let q=LISTEN_ITEMS[listenIndex];listenAnswered=false;$('listenTitle').textContent='İngilizce cümleyi dinle';$('listenProgress').textContent=`${listenIndex+1} / ${LISTEN_ITEMS.length}`;$('listenFeedback').textContent='';let opts=[q[1],q[2],q[3]].sort(()=>Math.random()-.5);$('listenOptions').innerHTML=opts.map(x=>`<button onclick="answerListening(this,'${x.replace(/'/g,"\\\\'")}','${q[1].replace(/'/g,"\\\\'")}')">${x}</button>`).join('')}
+function playListening(){speak(LISTEN_ITEMS[listenIndex][0])}
+function answerListening(btn,a,correct){if(listenAnswered)return;listenAnswered=true;if(a===correct){listenScore++;$('listenScore').textContent=listenScore;$('listenFeedback').textContent='Çok iyi dinledin! ⭐';playFx('success')}else{$('listenFeedback').textContent='Doğru cevap: '+correct;playFx('pop')}setTimeout(()=>{listenIndex=(listenIndex+1)%LISTEN_ITEMS.length;if(listenIndex===0){$('listenFeedback').textContent+=' Test turu tamamlandı!';listenScore=0}$('listenScore').textContent=listenScore;drawListening()},1200)}
+$('listenPlay').onclick=playListening;$('listenRepeat').onclick=playListening;
+const SENTENCES=[
+{emoji:'🍎',tr:'Ben elma severim.',en:'I like apples.',words:['I','like','apples.']},
+{emoji:'🐱',tr:'Kedi masanın üstünde.',en:'The cat is on the table.',words:['The','cat','is','on','the','table.']},
+{emoji:'👧',tr:'Benim adım Anna.',en:'My name is Anna.',words:['My','name','is','Anna.']},
+{emoji:'🏫',tr:'Her gün okula giderim.',en:'I go to school every day.',words:['I','go','to','school','every','day.']},
+{emoji:'⚽',tr:'O futbol oynayabilir.',en:'He can play football.',words:['He','can','play','football.']},
+{emoji:'🌞',tr:'Bugün hava güneşli.',en:'It is sunny today.',words:['It','is','sunny','today.']},
+{emoji:'💧',tr:'Lütfen biraz su ver.',en:'Please give me some water.',words:['Please','give','me','some','water.']},
+{emoji:'📚',tr:'En sevdiğim ders İngilizce.',en:'My favourite subject is English.',words:['My','favourite','subject','is','English.']},
+{emoji:'🧹',tr:'Odasını temizlemelisin.',en:'You should clean your room.',words:['You','should','clean','your','room.']},
+{emoji:'✈️',tr:'Yazın Londra’yı ziyaret edeceğiz.',en:'We will visit London in summer.',words:['We','will','visit','London','in','summer.']},
+{emoji:'🐬',tr:'Yunuslar çok zekidir.',en:'Dolphins are very intelligent.',words:['Dolphins','are','very','intelligent.']},
+{emoji:'🌍',tr:'Gezegenimizi korumalıyız.',en:'We must protect our planet.',words:['We','must','protect','our','planet.']},
+{emoji:'🎵',tr:'Müzik dinlemeyi seviyorum.',en:'I enjoy listening to music.',words:['I','enjoy','listening','to','music.']},
+{emoji:'🕒',tr:'Saat yedide uyanırım.',en:'I wake up at seven.',words:['I','wake','up','at','seven.']},
+{emoji:'🤝',tr:'Tanıştığıma memnun oldum.',en:'Nice to meet you.',words:['Nice','to','meet','you.']}
+];
+let sentenceIndex=0,sentenceSelected=[],sentenceCompleted=+(localStorage.getItem('lea_sentence_done')||0);
+function drawSentence(){let q=SENTENCES[sentenceIndex%SENTENCES.length];sentenceSelected=[];$('sentenceEmoji').textContent=q.emoji;$('sentencePrompt').textContent=q.tr;$('sentenceFeedback').textContent='';$('sentenceDone').textContent=sentenceCompleted;let scrambled=q.words.map((w,i)=>({w,i})).sort(()=>Math.random()-.5);$('sentenceChoices').innerHTML=scrambled.map(x=>`<button class="wordchip" data-word="${x.i}" onclick="chooseSentenceWord(${x.i},this)">${x.w}</button>`).join('')}
+function chooseSentenceWord(i,btn){if(sentenceSelected.includes(i))return;sentenceSelected.push(i);btn.disabled=true;btn.style.opacity='.45'}
+function clearSentence(){sentenceSelected=[];drawSentence()}
+function checkSentence(){let q=SENTENCES[sentenceIndex%SENTENCES.length],answer=sentenceSelected.map(i=>q.words[i]).join(' ');if(answer===q.en){$('sentenceFeedback').textContent='Harika! Cümleyi doğru kurdun. ⭐';sentenceCompleted++;localStorage.setItem('lea_sentence_done',sentenceCompleted);sentenceCompleted=+localStorage.getItem('lea_sentence_done');stars++;localStorage.setItem('lea_stars_final',stars);$('stars').textContent=stars;$('sentenceDone').textContent=sentenceCompleted;playFx('success')}else $('sentenceFeedback').textContent='Henüz doğru değil. Kelimelerin sırasını yeniden dene.'}
+$('sentenceClear').onclick=clearSentence;$('sentenceCheck').onclick=checkSentence;$('sentenceSpeak').onclick=()=>speak(SENTENCES[sentenceIndex%SENTENCES.length].en);$('sentenceNext').onclick=()=>{sentenceIndex=(sentenceIndex+1)%SENTENCES.length;drawSentence()};
+let examQuestions=[],examPos=0,examScore=0,examActive=false;
+function updateAchievements(){let best=+(localStorage.getItem('lea_best_exam')||0);$('bestScore').textContent=best+'/10';let b=JSON.parse(localStorage.getItem('lea_badges')||'[]');$('badgeCount').textContent=b.length}
+function startExam(){let pool=allWords();if(pool.length<4)return;examQuestions=[];let copy=pool.slice().sort(()=>Math.random()-.5);examQuestions=copy.slice(0,10);examPos=0;examScore=0;examActive=true;$('examArea').hidden=false;drawExamQuestion()}
+function drawExamQuestion(){let q=examQuestions[examPos];$('examProgress').textContent=`Soru ${examPos+1} / ${examQuestions.length}`;$('examEmoji').textContent=q.emoji;$('examQuestion').textContent=`“${q.en}” kelimesinin Türkçesi nedir?`;$('examFeedback').textContent='';let pool=allWords().filter(w=>w.tr!==q.tr).sort(()=>Math.random()-.5).slice(0,3);let opts=[q,...pool].sort(()=>Math.random()-.5);$('examOptions').innerHTML=opts.map(o=>`<button onclick="examAnswer(this,'${o.tr.replace(/'/g,"\\\\'")}','${q.tr.replace(/'/g,"\\\\'")}')">${o.tr}</button>`).join('')}
+function examAnswer(btn,a,correct){if(!examActive)return;let buttons=[...$('examOptions').children];buttons.forEach(b=>b.disabled=true);if(a===correct){examScore++;btn.style.borderColor='#55c9a8';$('examFeedback').textContent='Doğru! ⭐';playFx('success')}else{$('examFeedback').textContent='Doğru cevap: '+correct;playFx('pop')}setTimeout(()=>{examPos++;if(examPos<examQuestions.length)drawExamQuestion();else finishExam()},650)}
+function finishExam(){examActive=false;$('examQuestion').textContent=`Sınav bitti: ${examScore} / 10`; $('examEmoji').textContent=examScore>=8?'🏆':examScore>=5?'🌟':'💪';$('examOptions').innerHTML='';let reward=examScore>=8?5:examScore>=5?3:1;stars+=reward;localStorage.setItem('lea_stars_final',stars);let best=Math.max(examScore,+(localStorage.getItem('lea_best_exam')||0));localStorage.setItem('lea_best_exam',best);let badges=JSON.parse(localStorage.getItem('lea_badges')||'[]');if(examScore>=8&&!badges.includes('quiz_master'))badges.push('quiz_master');if(examScore===10&&!badges.includes('perfect_ten'))badges.push('perfect_ten');localStorage.setItem('lea_badges',JSON.stringify(badges));$('examFeedback').textContent=`+${reward} yıldız kazandın! Bir sonraki sınavda rekorunu geliştir.`;$('stars').textContent=stars;$('pStars').textContent=stars;updateAchievements()}
+$('examStart').onclick=startExam;
+function showPremium(){$('purchaseStatus').textContent='Bu ders Premium kapsamındadır. Bir paket seçerek uygulama mağazası üzerinden erişim satın alabilirsin.';$('purchaseStatus').scrollIntoView({behavior:'smooth',block:'center'})}
+function openLesson(i){current=items()[i];idx=0;skill='listen';$('lessonPanel').hidden=false;$('lessonName').textContent=current[2];$('tabs').innerHTML=[['listen','👂 Listening'],['speak','🗣️ Speaking'],['read','📖 Reading'],['write','✍️ Writing'],['quiz','🎯 Quiz']].map(([k,v])=>`<button class="${k===skill?'active':''}" onclick="setSkill('${k}')">${v}</button>`).join('');draw();$('lessonPanel').scrollIntoView({behavior:'smooth'})}
+function setSkill(k){skill=k;[...$('tabs').children].forEach(b=>b.classList.toggle('active',b.textContent.toLowerCase().includes(k)));draw()}
+function draw(){let box=$('activity');if(!current[4]){let text=$('age').value==='mid'?'Last Saturday, Emma went hiking with her friends. They discovered a quiet lake and helped a small bird near the path.':'A little fox sees a blue butterfly. “Hello, butterfly!” says the fox. They play together under a big tree. The fox is happy because he has a new friend!';box.innerHTML=`<div class="story"><span class="char">🦊</span><span>🦋</span><span class="char">🐻</span></div><h2>${current[2]}</h2><p class="storytext" id="storytext">${text}</p><button class="primary" onclick="speak($('storytext').textContent)">🔊 Hikâyeyi dinle</button><div class="options"><button onclick="storyAnswer(true)">🦋 Butterfly / A small bird</button><button onclick="storyAnswer(false)">🚗 A car</button></div><div class="feedback" id="feedback"></div>`;return}
+let w=current[4][idx%current[4].length],tr=$('support').value==='tr';
+if(skill==='listen')box.innerHTML=`<div class="big">${w[0]}</div><div class="word">${w[1]}</div><div class="translation">${tr?w[2]:'Listen and repeat.'}</div><div class="actions"><button class="primary" onclick="speak('${w[1].replace(/'/g,"\\\\'")}')">🔊 Dinle</button><button class="secondary" onclick="next()">Sonraki →</button></div><p class="hint">${idx+1}/${current[4].length}</p>`;
+else if(skill==='speak')box.innerHTML=`<div class="big">${w[0]}</div><div class="word">${w[1]}</div><p>Önce örnek telaffuzu dinle, sonra sen söyle.</p><div class="actions"><button class="primary" onclick="speak('${w[1]}')">🔊 Dinle</button><button class="secondary" onclick="recognize()">🎙️ Konuş</button></div><div class="feedback" id="feedback">Mikrofon desteği tarayıcıya bağlıdır.</div>`;
+else if(skill==='read'){let opts=[w[2],...current[4].filter(x=>x!==w).slice(0,3).map(x=>x[2])].sort(()=>Math.random()-.5);box.innerHTML=`<div class="big">${w[0]}</div><h2>${w[1]}</h2><p>Doğru anlamı seç:</p><div class="options">${opts.map(v=>`<button onclick="answer(this,'${v.replace(/'/g,"\\\\'")}','${w[2].replace(/'/g,"\\\\'")}')">${v}</button>`).join('')}</div><div class="feedback" id="feedback"></div>`}
+else if(skill==='write')box.innerHTML=`<div class="big">${w[0]}</div><p>İngilizce kelimeyi yaz:</p><input class="answer" id="write" placeholder="Type in English"><div class="actions"><button class="primary" onclick="checkWrite('${w[1].replace(/'/g,"\\\\'")}')">Kontrol et</button><button class="soft" onclick="next()">Sonraki</button></div><div class="feedback" id="feedback"></div>`;
+else{let q=current[4][Math.floor(Math.random()*current[4].length)];box.innerHTML=`<div class="big">🎯</div><h2>${q[0]} What is it?</h2><div class="options">${current[4].slice().sort(()=>Math.random()-.5).map(x=>`<button onclick="answer(this,'${x[1].replace(/'/g,"\\\\'")}','${q[1].replace(/'/g,"\\\\'")}')">${x[1]}</button>`).join('')}</div><div class="feedback" id="feedback"></div>`}}
+function next(){idx=(idx+1)%(current[4]?.length||1);draw()}
+function answer(b,a,r){$('feedback').textContent=a===r?'Doğru cevap! ⭐':'Tekrar dene!';if(a===r){playFx('success');b.style.borderColor='#55c9a8';setTimeout(next,650)}else playFx('pop')}
+function checkWrite(r){$('feedback').textContent=$('write').value.trim().toLowerCase()===r.toLowerCase()?'Harika, doğru yazdın! ⭐':'Tekrar dene. İpucu: '+r}
+function recognize(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('feedback').textContent='Bu tarayıcı konuşma tanımayı desteklemiyor.';return}let r=new SR();r.lang='en-US';r.onresult=e=>$('feedback').textContent='Duyduğum: '+e.results[0][0].transcript;r.onerror=()=>$('feedback').textContent='Mikrofon iznini kontrol et.';r.start()}
+function storyAnswer(ok){$('feedback').textContent=ok?'Correct! ⭐':'Tekrar dene!'}
+function finish(){let k=$('age').value+'-'+current[0];if(!done.includes(k)){done.push(k);stars+=5;localStorage.setItem('lea_done_final',JSON.stringify(done));localStorage.setItem('lea_stars_final',stars);let h=JSON.parse(localStorage.getItem('lea_activity_history')||'[]');h.push({date:new Date().toISOString().slice(0,10),lesson:k});localStorage.setItem('lea_activity_history',JSON.stringify(h.slice(-500)))}render();$('activity').innerHTML='<div class="big">🏆✨</div><h2>Ders tamamlandı!</h2><p>5 yıldız kazandın. Harika iş!</p>'}
+let activeAudio=null;function playFx(name){if(muted)return;if(activeAudio){activeAudio.pause();activeAudio.currentTime=0}activeAudio=new Audio('assets/audio/'+name+'.wav');activeAudio.volume=.65;activeAudio.play().catch(()=>{})}
+function renderPictureCards(){let cards=[['apple','Apple','Elma'],['banana','Banana','Muz'],['cat','Cat','Kedi'],['dog','Dog','Köpek'],['sun','Sunny','Güneşli'],['book','Book','Kitap'],['rocket','Rocket','Roket'],['butterfly','Butterfly','Kelebek'],['planet','Planet','Gezegen'],['orange','Orange','Portakal'],['grapes','Grapes','Üzüm'],['strawberry','Strawberry','Çilek'],['computer','Computer','Bilgisayar'],['camera','Camera','Kamera'],['mountain','Mountain','Dağ'],['ocean','Ocean','Okyanus'],['robot','Robot','Robot'],['astronaut','Astronaut','Astronot'],['recycle','Recycle','Geri dönüşüm'],['violin','Violin','Keman'],['basketball','Basketball','Basketbol'],['clock','Clock','Saat'],['airport','Airport','Havalimanı']];$('pictureCards').innerHTML=cards.map(c=>`<article class="lesson"><img src="assets/illustrations/${c[0]}.svg" alt="${c[1]}" style="width:100%;border-radius:14px"><h3>${c[1]}</h3><p>${$('support').value==='tr'?c[2]:'Say it aloud!'}</p><button class="secondary full" onclick="speak('${c[1]}')">🔊 Dinle</button></article>`).join('')}
+function melody(ns){if(muted)return;let C=window.AudioContext||window.webkitAudioContext;if(!C)return;let c=new C();ns.forEach((n,i)=>{let o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=n;g.gain.setValueAtTime(.001,c.currentTime+i*.22);g.gain.linearRampToValueAtTime(.11,c.currentTime+i*.22+.02);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+i*.22+.19);o.connect(g);g.connect(c.destination);o.start(c.currentTime+i*.22);o.stop(c.currentTime+i*.22+.2)});setTimeout(()=>c.close(),ns.length*230+300)}
+function song(type){melody(type==='numbers'?[523,523,587,523,698,659,523,523,587,523,784,698]:[392,440,494,523,494,440,392,330,392,440,494,523])}
+const scenes=[['🦊','🐻','The Friendly Forest','Hello! What is your name?'],['🐻','🦊','New Friends','My name is Ben. Nice to meet you!'],['🦊','🦋','A Happy Day','Let us play together!']];
+function showScene(){let s=scenes[scene];$('char1').textContent=s[0];$('char2').textContent=s[1];$('sceneTitle').textContent=s[2];$('sceneLine').textContent='“'+s[3]+'”'}
+$('scenePlay').onclick=()=>{showScene();melody([660,784,880])};$('sceneAudio').onclick=()=>speak(scenes[scene][2]+'. '+scenes[scene][3]);$('sceneNext').onclick=()=>{scene=(scene+1)%scenes.length;showScene()};
+$('age').onchange=()=>{render();drawFlash()};$('lessonSearch').oninput=render;$('support').onchange=renderPictureCards;$('close').onclick=()=>$('lessonPanel').hidden=true;$('finish').onclick=finish;$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';if(muted&&speechSynthesis)speechSynthesis.cancel()};
+$('language').onclick=()=>{english=!english;$('language').textContent=english?'🇹🇷 Türkçe':'🇬🇧 English';$('tagline').textContent=english?'Play, explore, learn English!':'Oyna, keşfet, İngilizce öğren!';$('welcome').textContent=english?'Hello, little star! ⭐':'Merhaba küçük yıldız! ⭐'};
+$('parentToggle').onclick=()=>{$('parent').hidden=!$('parent').hidden};
+$('reset').onclick=()=>{if(confirm('Tüm ilerleme silinsin mi?')){done=[];stars=0;localStorage.removeItem('lea_done_final');localStorage.removeItem('lea_stars_final');localStorage.removeItem('lea_activity_history');render()}};
+$('age').addEventListener('change',()=>{render();setupBuilder()});render();drawReview();renderMissions();drawGrammar();renderDailyWord();renderRoleplay();startMatchGame();setupBuilder();renderLearningPath();renderStories();renderPictureCards();drawFlash();drawSentence();drawListening();drawSpeaking();$('speakAttempts').textContent=speakAttempts;$('speakWins').textContent=speakWins;updateAchievements();showScene();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+// Parent-controlled study schedule: local prototype.
+let studyReminderTimer=null;
+function getStudyPlan(){try{return JSON.parse(localStorage.getItem('lea_parent_study_plan')||'null')}catch(e){return null}}
+function renderStudyPlan(){const p=getStudyPlan();if(!p)return;$('studyTime').value=p.time||'20:00';$('studyDuration').value=String(p.duration||60);document.querySelectorAll('#studyDays input').forEach(x=>x.checked=(p.days||[]).includes(+x.value));$('studyPlanStatus').textContent=`Program kayıtlı: ${(p.days||[]).length} gün, saat ${p.time}, ${p.duration} dakika. Saat dilimi cihazın yerel saati.`}
+function saveStudyPlan(){const days=[...document.querySelectorAll('#studyDays input:checked')].map(x=>+x.value);if(!days.length){$('studyPlanStatus').textContent='En az bir çalışma günü seçmelisin.';return}localStorage.setItem('lea_parent_study_plan',JSON.stringify({time:$('studyTime').value||'20:00',duration:+$('studyDuration').value,days}));renderStudyPlan();scheduleStudyReminder()}
+async function requestStudyNotification(){if(!('Notification'in window)){$('studyPlanStatus').textContent='Bu tarayıcı bildirimleri desteklemiyor.';return}const result=await Notification.requestPermission();$('studyPlanStatus').textContent=result==='granted'?'Bildirim izni verildi. Hatırlatma bu cihazda planlandı.':'Bildirim izni verilmedi.';scheduleStudyReminder()}
+function scheduleStudyReminder(){clearTimeout(studyReminderTimer);const p=getStudyPlan();if(!p||!('Notification'in window)||Notification.permission!=='granted')return;const now=new Date();let next=null;for(let offset=0;offset<8;offset++){const d=new Date(now);d.setDate(now.getDate()+offset);if(!p.days.includes(d.getDay()))continue;const [hh,mm]=p.time.split(':').map(Number);d.setHours(hh,mm,0,0);if(d>now){next=d;break}}if(!next)return;studyReminderTimer=setTimeout(()=>{try{new Notification('Little English Academy',{body:'📚 İngilizce ders zamanı! Çocuğunuzun günlük çalışma saati başladı.',icon:'./assets/academy-classroom.webp',tag:'lea-study-reminder'})}catch(e){}$('studyPlanStatus').textContent=`Hatırlatma gönderildi: ${next.toLocaleString('tr-TR')}.`;scheduleStudyReminder()},Math.min(next-now,2147480000))}
+$('saveStudyPlan').addEventListener('click',saveStudyPlan);$('enableStudyNotifications').addEventListener('click',requestStudyNotification);document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleStudyReminder()});renderStudyPlan();
+
+
+// v23: 30 phrase learning cards with speech, saved progress and a short quiz.
+const leaPhrases=[
+["greetings","Hello!","Merhaba!"],["greetings","Good morning!","Günaydın!"],["greetings","How are you?","Nasılsın?"],["greetings","I am fine, thank you.","İyiyim, teşekkür ederim."],["greetings","What is your name?","Adın ne?"],["greetings","My name is Alex.","Benim adım Alex."],["greetings","Nice to meet you.","Tanıştığıma memnun oldum."],["greetings","See you tomorrow!","Yarın görüşürüz!"],["greetings","Have a nice day!","İyi günler!"],["greetings","Good night!","İyi geceler!"],
+["daily","Please open the door.","Lütfen kapıyı aç."],["daily","I am hungry.","Açım."],["daily","I would like some water.","Biraz su istiyorum."],["daily","Where is the bathroom?","Tuvalet nerede?"],["daily","What time is it?","Saat kaç?"],["daily","It is half past three.","Saat üç buçuk."],["daily","I need some help.","Biraz yardıma ihtiyacım var."],["daily","Can you help me, please?","Bana yardım edebilir misin lütfen?"],["daily","I am getting ready.","Hazırlanıyorum."],["daily","Let's go together.","Birlikte gidelim."],
+["school","May I come in?","İçeri girebilir miyim?"],["school","I have a question.","Bir sorum var."],["school","I don't understand.","Anlamıyorum."],["school","Could you repeat that?","Onu tekrar edebilir misiniz?"],["school","Please speak slowly.","Lütfen yavaş konuşun."],["school","I have finished my homework.","Ödevimi bitirdim."],["school","What page are we on?","Hangi sayfadayız?"],["school","Can I borrow a pencil?","Bir kalem ödünç alabilir miyim?"],["school","The answer is correct.","Cevap doğru."],["school","I am ready for the lesson.","Derse hazırım."]
+];
+let leaPhraseUnit='all',leaQuizIndex=0,leaQuizOrder=[];
+function leaKnown(){try{return JSON.parse(localStorage.getItem('lea_v23_known')||'[]')}catch(e){return []}}
+function leaSpeak(text){if(!('speechSynthesis'in window)){return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.88;speechSynthesis.speak(u)}
+function leaRenderPhrases(){
+ const known=leaKnown(), root=document.getElementById('phraseCards');if(!root)return;
+ const shown=leaPhrases.map((p,i)=>({...{unit:p[0],en:p[1],tr:p[2],i}})).filter(p=>leaPhraseUnit==='all'||p.unit===leaPhraseUnit);
+ root.innerHTML=shown.map(p=>`<article class="feature"><div class="paneltop"><b>${p.en}</b><span class="hint">${known.includes(p.i)?'✓ Öğrendim':''}</span></div><p>${p.tr}</p><div class="actions"><button class="soft" data-say="${p.i}">🔊 Dinle</button><button class="${known.includes(p.i)?'soft':'primary'}" data-known="${p.i}">${known.includes(p.i)?'✓ Öğrendim':'Öğrendim'}</button></div></article>`).join('');
+ document.getElementById('phraseProgress').textContent=`${known.length} / ${leaPhrases.length}`;
+ document.getElementById('phraseProgressBar').style.width=(known.length/leaPhrases.length*100)+'%';
+}
+document.getElementById('phraseFilters').addEventListener('click',e=>{const b=e.target.closest('[data-unit]');if(!b)return;leaPhraseUnit=b.dataset.unit;document.querySelectorAll('#phraseFilters button').forEach(x=>x.classList.toggle('active',x===b));leaRenderPhrases()});
+document.getElementById('phraseCards').addEventListener('click',e=>{
+ const say=e.target.closest('[data-say]');if(say){leaSpeak(leaPhrases[+say.dataset.say][1]);return}
+ const mark=e.target.closest('[data-known]');if(mark){let a=leaKnown(),i=+mark.dataset.known;a=a.includes(i)?a.filter(x=>x!==i):[...a,i];localStorage.setItem('lea_v23_known',JSON.stringify(a));leaRenderPhrases()}
+});
+function leaStartQuiz(){leaQuizOrder=Array.from({length:leaPhrases.length},(_,i)=>i).sort(()=>Math.random()-.5).slice(0,5);leaQuizIndex=0;leaShowQuiz()}
+function leaShowQuiz(){
+ const q=document.getElementById('phraseQuiz');q.hidden=false;
+ if(leaQuizIndex>=leaQuizOrder.length){q.innerHTML='<h3>🎉 Tekrar tamamlandı!</h3><p>Beş soruluk mini sınavı bitirdin. Öğrendiklerini kartlardan tekrar edebilirsin.</p><button class="primary" onclick="leaStartQuiz()">Yeniden dene</button>';return}
+ const i=leaQuizOrder[leaQuizIndex],p=leaPhrases[i],opts=[p[2],...leaPhrases.filter((x,j)=>j!==i).sort(()=>Math.random()-.5).slice(0,3).map(x=>x[2])].sort(()=>Math.random()-.5);
+ q.innerHTML=`<p class="hint">Soru ${leaQuizIndex+1} / ${leaQuizOrder.length}</p><h3>${p[1]}</h3><div class="featuregrid">${opts.map(o=>`<button class="soft" data-answer="${encodeURIComponent(o)}">${o}</button>`).join('')}</div><p id="leaQuizFeedback" class="hint"></p>`;
+ q.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{q.querySelectorAll('button').forEach(x=>x.disabled=true);const ok=decodeURIComponent(b.dataset.answer)===p[2];document.getElementById('leaQuizFeedback').textContent=ok?'✓ Doğru cevap!':'Doğru cevap: '+p[2];setTimeout(()=>{leaQuizIndex++;leaShowQuiz()},900)}));
+}
+document.getElementById('phraseQuizStart').addEventListener('click',leaStartQuiz);
+document.getElementById('phraseReset').addEventListener('click',()=>{if(confirm('Öğrenme ilerlemesi sıfırlansın mı?')){localStorage.removeItem('lea_v23_known');leaRenderPhrases()}});
+leaRenderPhrases();
+
+
+// v24: original bedtime story room. Narration uses the device's English speech voice.
+const leaBedtimeStories=[
+ {id:'moon-rabbit',title:'The Little Rabbit and the Moon',level:'Beginner · 3 min',en:'One quiet night, a little rabbit named Pip looked at the moon. “You look lonely,” Pip whispered. The moon smiled softly. “I am not lonely. I am watching over the world.” Pip brought his warm yellow blanket outside and sat beneath a tree. He watched the stars blink like tiny lights. A sleepy owl flew by and said, “It is time to rest, little friend.” Pip yawned, went home, and climbed into bed. “Good night, moon,” he said. The moon shone gently through his window. Pip closed his eyes and dreamed of silver clouds.',tr:'Sessiz bir gecede Pip adında küçük bir tavşan aya baktı. “Yalnız görünüyorsun,” diye fısıldadı. Ay usulca gülümsedi. “Yalnız değilim. Dünyayı izliyorum.” Pip sarı battaniyesini alıp dışarı çıktı ve bir ağacın altına oturdu. Yıldızların minik ışıklar gibi göz kırpmasını izledi. Uykulu bir baykuş uçup “Dinlenme zamanı küçük dostum,” dedi. Pip esnedi, eve gidip yatağına girdi. “İyi geceler ay,” dedi. Ay penceresinden usulca parladı. Pip gözlerini kapattı ve gümüş bulutların hayalini kurdu.'},
+ {id:'star-seed',title:'The Tiny Star Seed',level:'Beginner · 3 min',en:'Mia found a tiny glowing seed in her garden. She planted it in soft soil and gave it a little water. Every evening, she said, “Good night, little seed.” One week later, a small green plant appeared. At night, its leaves sparkled like stars. Mia smiled and called it her star flower. She learned that small things can grow when we care for them. Then she went to sleep, happy and calm.',tr:'Mia bahçesinde parlayan küçücük bir tohum buldu. Onu yumuşak toprağa ekti ve biraz su verdi. Her akşam “İyi geceler küçük tohum,” dedi. Bir hafta sonra küçük yeşil bir bitki çıktı. Geceleri yaprakları yıldızlar gibi parlıyordu. Mia gülümsedi ve ona yıldız çiçeği adını verdi. Küçük şeylerin ilgi gösterdiğimizde büyüyebileceğini öğrendi. Sonra mutlu ve huzurlu bir şekilde uyudu.'},
+ {id:'cloud-pillow',title:'The Cloud That Needed Rest',level:'Beginner · 2 min',en:'High above the hills, a little cloud named Coco floated all day. Coco carried rain to flowers and shade to birds. At sunset, Coco felt tired. The wind said, “You helped everyone today. Now it is your turn to rest.” Coco found a quiet place beside the moon. The stars sang a gentle song. Coco became soft and still, like a pillow in the sky. The whole valley slept peacefully.',tr:'Tepelerin çok yukarısında Coco adında küçük bir bulut bütün gün süzüldü. Çiçeklere yağmur, kuşlara gölge taşıdı. Güneş batarken Coco yoruldu. Rüzgâr, “Bugün herkese yardım ettin. Şimdi dinlenme sırası sende,” dedi. Coco ayın yanında sessiz bir yer buldu. Yıldızlar yumuşak bir şarkı söyledi. Coco gökyüzünde bir yastık gibi yumuşacık ve hareketsiz kaldı. Bütün vadi huzurla uyudu.'},
+ {id:'kind-fox',title:'The Fox and the Small Lantern',level:'Beginner · 3 min',en:'A little fox was walking home through the forest. The path was dark, but a tiny lantern glowed beside a tree. A mouse was holding it. “Are you lost?” asked the fox. “No,” said the mouse. “I am waiting for my family.” The fox sat with the mouse until three little mice came running. “Thank you for staying,” they said. The fox smiled. Helping a friend made the forest feel warm and bright. Under the quiet stars, the fox walked home and fell asleep.',tr:'Küçük bir tilki ormandan geçerek evine yürüyordu. Yol karanlıktı ama bir ağacın yanında küçük bir fener parlıyordu. Feneri bir fare tutuyordu. Tilki, “Kayboldun mu?” diye sordu. Fare, “Hayır, ailemi bekliyorum,” dedi. Tilki, üç küçük fare koşarak gelene kadar onunla oturdu. “Bizimle kaldığın için teşekkür ederiz,” dediler. Tilki gülümsedi. Bir dosta yardım etmek ormanı sıcak ve aydınlık hissettirmişti. Sessiz yıldızların altında tilki evine yürüdü ve uykuya daldı.'}
+,
+ {id:'sleepy-panda',title:'Panda Finds a Quiet Place',level:'Beginner · 3 min',en:'Poppy the panda loved to play. She climbed trees, rolled in soft grass, and chased butterflies. When the sun went down, Poppy felt sleepy. She looked for a quiet place. First, she tried a noisy river. Then, she tried a windy hill. At last, she found a warm cave under a big tree. The leaves made a soft roof above her. “This is just right,” she whispered. She curled up, listened to the gentle night sounds, and fell asleep.',tr:'Poppy adındaki panda oynamayı çok severdi. Ağaçlara tırmanır, yumuşak çimlerde yuvarlanır ve kelebekleri kovalardı. Güneş batınca uykusu geldi. Sessiz bir yer aradı. Önce gürültülü bir nehir kenarını denedi. Sonra rüzgârlı bir tepeye gitti. Sonunda büyük bir ağacın altındaki sıcak bir mağara buldu. Yapraklar ona yumuşak bir çatı oluşturuyordu. “İşte burası tam istediğim gibi,” diye fısıldadı. Kıvrılıp yattı, gecenin sakin seslerini dinledi ve uykuya daldı.'},
+ {id:'little-boat',title:'The Little Boat Says Good Night',level:'Beginner · 2 min',en:'A little blue boat rested on a quiet lake. All day, it carried children across the water. Now the lake was still. The fish swam slowly beneath the boat. The reeds moved gently in the evening breeze. “Good night, little fish,” said the boat. “Good night, tall trees.” The moon appeared above the hills and painted a silver path on the lake. The boat rocked softly, softly, softly, until it dreamed of a peaceful morning.',tr:'Küçük mavi bir tekne sessiz gölde dinleniyordu. Bütün gün çocukları suyun karşısına taşımıştı. Şimdi göl sakindi. Balıklar teknenin altında yavaşça yüzüyordu. Sazlar akşam esintisiyle usulca sallanıyordu. Tekne, “İyi geceler küçük balıklar. İyi geceler uzun ağaçlar,” dedi. Ay tepelerin üzerinde belirdi ve göle gümüş bir yol çizdi. Tekne huzurlu bir sabahın hayalini kurana kadar usulca sallandı.'},
+ {id:'brave-firefly',title:'The Brave Little Firefly',level:'Beginner · 3 min',en:'Lumi was a tiny firefly. Her light was smaller than the other fireflies’ lights. One evening, a young hedgehog could not find the path home. The forest was dark. Lumi took a deep breath and glowed as brightly as she could. “Follow my little light,” she said. The hedgehog followed her between the trees and soon found his family. “Your light was just enough,” they said. Lumi smiled. She learned that even a small light can help someone find the way.',tr:'Lumi küçücük bir ateş böceğiydi. Işığı diğer ateş böceklerinin ışığından daha küçüktü. Bir akşam genç bir kirpi eve giden yolu bulamadı. Orman karanlıktı. Lumi derin bir nefes aldı ve olabildiğince parladı. “Küçük ışığımı takip et,” dedi. Kirpi onu ağaçların arasından izledi ve kısa süre sonra ailesini buldu. “Senin ışığın tam da yeterliydi,” dediler. Lumi gülümsedi. Küçük bir ışığın bile birine yol gösterebileceğini öğrendi.'},
+ {id:'rainbow-goodnight',title:'Good Night, Little Rainbow',level:'Beginner · 2 min',en:'After the rain, a little rainbow appeared over the garden. Red, orange, yellow, green, blue, and violet made a beautiful arch. A small bird landed on a branch and looked up. “You are beautiful,” it chirped. The rainbow smiled. “Thank you. The sun and rain helped me shine.” Soon, the evening sky turned dark blue. The rainbow faded away, but the bird remembered its lovely colours. It tucked its head beneath its wing and whispered, “Good night, world.”',tr:'Yağmurdan sonra bahçenin üzerinde küçük bir gökkuşağı belirdi. Kırmızı, turuncu, sarı, yeşil, mavi ve mor renkler güzel bir yay oluşturdu. Küçük bir kuş dala konup yukarı baktı. “Çok güzelsin,” diye öttü. Gökkuşağı gülümsedi. “Teşekkür ederim. Güneş ve yağmur parlamama yardım etti.” Kısa süre sonra akşam gökyüzü koyu maviye döndü. Gökkuşağı kayboldu ama kuş onun güzel renklerini hatırladı. Başını kanadının altına sokup “İyi geceler dünya,” diye fısıldadı.'}
+,
+ {id:'little-hedgehog',title:'Hugo the Sleepy Hedgehog',level:'Beginner · 3 min',en:'Hugo the hedgehog had a busy day. He explored the garden, smelled the flowers, and watched butterflies dance in the sunshine. As evening came, he collected three soft leaves for his bed. His mother tucked a tiny blanket around him. “What was your favourite part of today?” she asked. Hugo thought for a moment. “The butterfly that sat on my nose,” he said with a smile. His mother kissed his forehead. Outside, the crickets sang a quiet song. Hugo closed his eyes and drifted into a lovely dream.',tr:'Kirpi Hugo yoğun bir gün geçirmişti. Bahçeyi keşfetmiş, çiçekleri koklamış ve güneş ışığında dans eden kelebekleri izlemişti. Akşam olunca yatağı için üç yumuşak yaprak topladı. Annesi üzerine küçük bir battaniye örttü. “Bugün en sevdiğin şey neydi?” diye sordu. Hugo biraz düşündü. “Burnumun üzerine konan kelebek,” dedi gülümseyerek. Annesi alnından öptü. Dışarıda cırcır böcekleri sessiz bir şarkı söylüyordu. Hugo gözlerini kapattı ve güzel bir rüyaya daldı.'},
+ {id:'moonlight-library',title:'The Moonlight Library',level:'Beginner · 3 min',en:'At the edge of a quiet village, there was a little library that opened only at night. A kind old owl welcomed every visitor. One evening, a young rabbit came inside. “I cannot sleep,” he said. The owl gave him a book about peaceful forests and gentle rivers. The rabbit read one page, then another. Soon, his eyes felt heavy. “Stories are like little boats,” said the owl. “They carry our thoughts to calm places.” The rabbit thanked the owl, went home, and slept beneath his favourite blanket.',tr:'Sessiz bir köyün kenarında yalnızca geceleri açılan küçük bir kütüphane vardı. Sevimli yaşlı bir baykuş gelen herkesi karşılardı. Bir akşam genç bir tavşan içeri girdi. “Uyuyamıyorum,” dedi. Baykuş ona huzurlu ormanlar ve sakin nehirler hakkında bir kitap verdi. Tavşan bir sayfa, sonra bir sayfa daha okudu. Çok geçmeden gözleri ağırlaştı. Baykuş, “Hikâyeler küçük tekneler gibidir. Düşüncelerimizi sakin yerlere taşırlar,” dedi. Tavşan baykuşa teşekkür etti, evine gitti ve en sevdiği battaniyenin altında uyudu.'}
+];
+let leaBedtimeCurrent=null,leaBedtimeTimer=null,leaBedtimeUtterance=null;
+function leaRenderBedtime(){const root=document.getElementById('bedtimeStoryChoices');root.innerHTML=leaBedtimeStories.map((s,i)=>`<button class="feature" data-bedtime="${i}" style="text-align:left;cursor:pointer"><img src="./assets/bedtime/${s.id}.svg" alt="" loading="lazy" style="width:100%;height:120px;object-fit:cover;border-radius:12px;margin-bottom:8px"><b>📖 ${s.title}</b><p class="hint">${s.level}</p><span class="hint">Masalı aç →</span></button>`).join('')}
+function leaOpenBedtime(i){
+ leaBedtimeCurrent=leaBedtimeStories[i];
+ document.getElementById('bedtimeReader').hidden=false;
+ document.getElementById('bedtimeTitle').textContent=leaBedtimeCurrent.title;
+ document.getElementById('bedtimeLevel').textContent=leaBedtimeCurrent.level;
+ const words=leaBedtimeCurrent.en.split(/(\s+)/);
+ document.getElementById('bedtimeEnglish').innerHTML=words.map((w,j)=>w.trim()?`<span class="bedtime-word" data-word-index="${j}"></span>`:w).join('');
+ document.querySelectorAll('#bedtimeEnglish .bedtime-word').forEach((el,i)=>el.textContent=words.filter(w=>w.trim())[i]);
+ document.getElementById('bedtimeTurkish').textContent=leaBedtimeCurrent.tr;
+ document.getElementById('bedtimeTurkish').hidden=true;
+ document.getElementById('bedtimeTranslationToggle').textContent='Türkçe anlamını göster';
+ document.getElementById('bedtimeStatus').textContent='Masalını seçtin. Hazır olduğunda dinleyebilirsin.';
+ document.getElementById('bedtimeWordHint').textContent='Masal okunurken kelimeler sırayla vurgulanacak.';
+ document.getElementById('bedtimeReader').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function leaStopBedtime(){if('speechSynthesis'in window)speechSynthesis.cancel();clearTimeout(leaBedtimeTimer);leaBedtimeTimer=null;document.getElementById('bedtimeStatus').textContent='Dinleme durduruldu.'}
+function leaPlayBedtime(){
+ if(!leaBedtimeCurrent)return;
+ if(!('speechSynthesis'in window)){document.getElementById('bedtimeStatus').textContent='Bu cihazda sesli okuma desteklenmiyor.';return}
+ speechSynthesis.cancel();
+ const spans=[...document.querySelectorAll('#bedtimeEnglish .bedtime-word')];
+ spans.forEach(x=>x.style.background='transparent');
+ leaBedtimeUtterance=new SpeechSynthesisUtterance(leaBedtimeCurrent.en);
+ leaBedtimeUtterance.lang='en-US';
+ leaBedtimeUtterance.rate=+document.getElementById('bedtimeSpeed').value;
+ leaBedtimeUtterance.onstart=()=>document.getElementById('bedtimeStatus').textContent='Masal okunuyor…';
+ leaBedtimeUtterance.onboundary=e=>{
+  if(e.name!=='word')return;
+  const before=leaBedtimeCurrent.en.slice(0,e.charIndex);
+  const wordIndex=before.trim()?before.trim().split(/\s+/).length:0;
+  spans.forEach((el,i)=>el.style.background=i===wordIndex?'rgba(255,213,94,.45)':'transparent');
+  if(spans[wordIndex])spans[wordIndex].scrollIntoView({block:'nearest',behavior:'smooth'});
+ };
+ leaBedtimeUtterance.onend=()=>{
+  document.getElementById('bedtimeStatus').textContent='Masal bitti. Tatlı rüyalar!';
+  const key='lea_bedtime_completed';let done=[];try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+  if(!done.includes(leaBedtimeCurrent.id))done.push(leaBedtimeCurrent.id);
+  localStorage.setItem(key,JSON.stringify(done));
+  document.getElementById('bedtimeProgressText').textContent=`${done.length} farklı masal dinlendi. Harika!`;
+  spans.forEach(x=>x.style.background='transparent');
+ };
+ leaBedtimeUtterance.onerror=()=>document.getElementById('bedtimeStatus').textContent='Sesli okuma başlatılamadı.';
+ speechSynthesis.speak(leaBedtimeUtterance);
+}
+
+document.getElementById('bedtimeStoryChoices').addEventListener('click',e=>{const b=e.target.closest('[data-bedtime]');if(b)leaOpenBedtime(+b.dataset.bedtime)});
+document.getElementById('bedtimePlay').addEventListener('click',leaPlayBedtime);
+document.getElementById('bedtimePause').addEventListener('click',()=>{if(speechSynthesis.paused)speechSynthesis.resume();else speechSynthesis.pause();document.getElementById('bedtimeStatus').textContent=speechSynthesis.paused?'Masal duraklatıldı.':'Masal devam ediyor.'});
+document.getElementById('bedtimeStop').addEventListener('click',leaStopBedtime);
+document.getElementById('bedtimeClose').addEventListener('click',()=>{leaStopBedtime();document.getElementById('bedtimeReader').hidden=true});
+document.getElementById('bedtimeTranslationToggle').addEventListener('click',()=>{const el=document.getElementById('bedtimeTurkish');el.hidden=!el.hidden;document.getElementById('bedtimeTranslationToggle').textContent=el.hidden?'Türkçe anlamını göster':'Türkçe anlamını gizle'});
+document.getElementById('bedtimeTimerStart').addEventListener('click',()=>{clearTimeout(leaBedtimeTimer);const mins=+document.getElementById('bedtimeTimer').value;if(!mins){document.getElementById('bedtimeStatus').textContent='Uyku zamanlayıcısı kapalı.';return}leaBedtimeTimer=setTimeout(leaStopBedtime,mins*60000);document.getElementById('bedtimeStatus').textContent=`${mins} dakika sonra ses duracak.`});
+leaRenderBedtime();
+
+</script></body></html>

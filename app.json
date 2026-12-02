@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Little English Academy",
+    "slug": "little-english-academy",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.REPLACE.littleenglishacademy"
+    },
+    "android": {
+      "package": "com.REPLACE.littleenglishacademy",
+      "versionCode": 1
+    },
+    "extra": {
+      "appUrl": "https://REPLACE-WITH-YOUR-WEB-URL",
+      "revenueCatAppleApiKey": "appl_REPLACE",
+      "revenueCatGoogleApiKey": "goog_REPLACE"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "appId": "com.littleenglishacademy.app",
+  "appName": "Little English Academy",
+  "webDir": "www",
+  "server": {
+    "url": "https://red-meadow-83b9.balageyik56.workers.dev/",
+    "cleartext": false,
+    "androidScheme": "https"
+  }
+}
